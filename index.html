@@ -900,7 +900,8 @@
             <a href="docs/02-great-salt-lake-full.html">Great Salt Lake site plan</a> ·
             <a href="docs/03-little-dell-ecological-impact.html">Little Dell ecological impact</a> ·
             <a href="docs/04-great-salt-lake-ecological-impact.html">Great Salt Lake ecological impact</a> ·
-            <a href="docs/05-quantitative-ecological-projections.html">Quantitative ecological projections</a>
+            <a href="docs/05-quantitative-ecological-projections.html">Quantitative ecological projections</a> ·
+            <a href="docs/06-little-dell-engineering-tilt-wind-ice.html">Little Dell engineering: tilt, wind, ice</a>
           </p>
 
           <div class="note">
@@ -1043,6 +1044,104 @@
             <a href="#little-dell-projections">Quantitative Ecological Projections</a>.
           </p>
 
+          <h3 id="little-dell-engineering">Engineering Screening: Inclination, Wind and Ice</h3>
+          <p>
+            A screening model for the site (40.8°&nbsp;N, 5,790&nbsp;ft) answers four design questions. Values are medians with 95%
+            uncertainty intervals. Full method and sources:
+            <a href="docs/06-little-dell-engineering-tilt-wind-ice.html">engineering memo</a> ·
+            <a href="analysis/little_dell_engineering.R">R script</a>.
+          </p>
+
+          <h4>1. Module inclination</h4>
+          <div class="diagram">
+            <img src="assets/little-dell-tilt-analysis.svg" alt="Energy versus module tilt at Little Dell: annual, summer, winter and per-acre curves" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Objective</th><th>Optimal tilt (south-facing)</th></tr></thead>
+              <tbody>
+                <tr><td>Summer energy (June–August)</td><td><strong>11° [10, 12]</strong></td></tr>
+                <tr><td>Annual energy per module, with snow losses</td><td><strong>39° [36, 43]</strong> (34° without snow)</td></tr>
+                <tr><td>Winter energy (December–February)</td><td>68° [64, 72]</td></tr>
+                <tr><td>Annual energy per acre — the binding limit at Little Dell</td><td>Near flat → <strong>east–west dual tilt ≈10°</strong>: 98% of maximum, 1.21× the 12° south layout</td></tr>
+                <tr><td>Vertical bifacial (east/west), per module</td><td>88% of the 39° optimum; 96% [90, 101] of the 12° baseline</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Predicted optimum for this site:</strong> east–west back-to-back pairs at about 10°. The per-module optimum
+            (≈39°) needs wide row spacing, which wastes the scarce shallow water, and carries 2.4× the wind load. At 12° tilt,
+            38% of annual energy arrives in summer, aligned with the evaporation season and peak demand.
+          </p>
+
+          <h4>2. Wind and the sail effect</h4>
+          <p>
+            Design velocity pressure is ≈20&nbsp;psf (0.96&nbsp;kPa), from 105&nbsp;mph (ASCE 7-22, Risk Category II) over open
+            water (Exposure D) at 5,790&nbsp;ft. Canyon winds need on-site measurement.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Configuration</th><th>Force per metre of row</th><th>vs 12°</th></tr></thead>
+              <tbody>
+                <tr><td>South 12°</td><td>1.03 kN/m</td><td>1.00</td></tr>
+                <tr><td>South 39° (per-module optimum)</td><td>2.43 kN/m</td><td>2.36</td></tr>
+                <tr><td>East–west dual tilt 10°, per side</td><td>0.88 kN/m</td><td>0.85</td></tr>
+                <tr><td>Vertical, portrait (2.2&nbsp;m high)</td><td>2.69 kN/m</td><td>2.61</td></tr>
+                <tr><td>Vertical, landscape (1.1&nbsp;m high)</td><td>1.35 kN/m</td><td>1.31 (¼ the overturning moment)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Tilting and offsetting.</strong> Lower tilt is the most effective single measure. Alternating east–west pairs form
+              a low, self-bracing ridge. Tilting a vertical module only slightly (to 75–80°) barely helps, because the plate stays
+              fully stalled until it drops below about 30°. Gaps between modules give modest relief: 0.91 of the solid load at 20% open, 0.84 at 30%.</li>
+            <li><strong>Other measures:</strong> porous perimeter wind fences (≈2.5× net load reduction in NASA tests); edge deflectors
+              (up to 50% less uplift); compact blocks so interior rows shelter behind the edges (0.3–0.6 of edge load);
+              single-module-high vertical rows; rows aligned with the valley wind; stiff, damped connections.</li>
+            <li><strong>Not recommended:</strong> skirts that block flow beneath the array. They cut uplift but defeat the open-air
+              surface that keeps oxygen up.</li>
+          </ul>
+
+          <h4>3. Ice: typical and maximum</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Winter</th><th>Annual maximum ice</th></tr></thead>
+              <tbody>
+                <tr><td>Typical (median)</td><td><strong>≈9 in</strong></td></tr>
+                <tr><td>1 in 10</td><td>≈15 in</td></tr>
+                <tr><td>1 in 50 / 1 in 100</td><td><strong>≈18.5 in / ≈20 in</strong></td></tr>
+                <tr><td>Chance a winter reaches ≥ 12 in</td><td>≈25%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            These come from a Stefan freezing-degree-day model over 20,000 simulated winters, built from Mountain Dell Dam's
+            1991–2020 normals. <strong>12&nbsp;in is a typical-to-heavy winter, not a maximum</strong>, so the recommendation is
+            12&nbsp;in as operating ice and 20&nbsp;in for structural design, until two winters of on-site measurements replace these
+            estimates. On a 0.6&nbsp;m pile, 12&nbsp;in of ice pushes 200–270&nbsp;kN against bare concrete or steel, and could lift
+            it by up to ≈350&nbsp;kN through adfreeze if the water level rises under the ice.
+          </p>
+
+          <h4>4. Ice-tolerant scaffold with buoy collars</h4>
+          <div class="diagram">
+            <img src="assets/little-dell-ice-tolerant-scaffold.svg" alt="Fixed elevated scaffold with pile-guided buoy collars and bubbler backup" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Option</th><th>How it handles 12-in+ ice</th><th>Assessment</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A. Fixed scaffold + pile-guided buoy collars</strong></td><td>Long-span truss platforms (≈35 × 60&nbsp;m on 4–6 piles; ≈100–150 piles for Zone A instead of ≈310). A foam-filled HDPE collar on each pile rides up and down with the ice, so there is no ice-jacking. Its downward-breaking cone roughly halves the lateral load (≈100&nbsp;kN at 12&nbsp;in).</td><td><span class="badge badge--beneficial">Recommended</span> Modules never rest on water; passive</td></tr>
+                <tr><td>B. Buoy-supported scaffold</td><td>Platform floats on pile-guided spar buoys and follows the stage</td><td><span class="badge badge--adverse">Not recommended</span> Modules rest on floats; ice locks the buoys</td></tr>
+                <tr><td>C. Bubblers only</td><td>Keeps open water around piles while powered (≈0.2% of Zone A output)</td><td><span class="badge badge--mixed">Backup only</span> Fails in a power outage during a cold snap</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>Before Zone A:</strong> SLCDPU's winter rule curve (does the stage change under ice?), two winters of ice
+            measurements, a winter test of one collar on an instrumented pile, dam-safety review, and wind-tunnel testing of the
+            chosen layout.
+          </p>
+
           <h3>The Water Story — Read This First</h3>
           <p>
             Full build-out saves about <strong>71 acre-feet per year</strong> (95% uncertainty interval 31–122) — about 0.08%
@@ -1075,8 +1174,8 @@
               electronics onshore.
             </li>
             <li>
-              <strong>Winter ice:</strong> Elevation keeps ice off the modules, but piles must resist sheet-ice thrust and
-              ice-jacking (uplift as frozen-in ice rises with the stage).
+              <strong>Winter ice:</strong> Typical ≈9&nbsp;in, ≥ 12&nbsp;in one winter in four, ≈20&nbsp;in at 1-in-100. Pile-guided
+              buoy collars ride with the ice (no ice-jacking) and break it downward; design 12&nbsp;in operating, 20&nbsp;in structural.
             </li>
             <li>
               <strong>Water depth:</strong> Piles only where full-pool depth is ≲ 40 ft; rack underside ≥ 6 ft above the

@@ -53,11 +53,22 @@ Vertical bifacial modules (east/west-facing, rows north–south) would cut light
 
 ---
 
+## Engineering Screening (tilt, wind, ice)
+
+- **Tilt:** 11° is best for summer; 39° for a single module over the year; 68° for winter. Because shallow water limits the area, **east–west dual tilt at ≈10°** gives the most energy per acre (1.21× the 12° south layout) with the lowest wind load.
+- **Wind:** ≈20 psf design pressure over water; steep tilts and tall vertical rows carry 2.4–2.6× the 12° load. Mitigations: low tilt, east–west pairs, single-module-high vertical rows, porous perimeter fences, edge deflectors.
+- **Ice:** typical ≈9 in, ≥ 12 in in 1 winter in 4, ≈20 in at 1-in-100 → design 12 in operating, 20 in structural.
+- **Structure:** long-span platforms on fewer piles, each with a pile-guided buoy collar (a downward-breaking cone) that rides with the ice; bubblers as backup.
+
+Details: `docs/06-little-dell-engineering-tilt-wind-ice.md`.
+
+---
+
 ## Critical Constraints
 
 1. **Culinary source.** Glass–glass modules only (no polymer backsheets); 316 stainless or anodized-aluminium racks; precast concrete or stainless/duplex piles — no zinc galvanizing, coal-tar or biocidal coatings below water; all power electronics onshore.
 
-2. **Winter ice.** Elevation keeps ice off the modules, but piles must resist sheet-ice thrust and ice-jacking (uplift as frozen-in ice rises with the stage).
+2. **Winter ice.** Elevation keeps ice off the modules. Piles get pile-guided buoy collars that ride with the ice (no ice-jacking) and break it downward (≈half the lateral load); design ice 12 in operating, 20 in structural.
 
 3. **Water depth.** Pile feasibility limits arrays to ≲ 40 ft full-pool depth pending bathymetry and geotechnical work.
 

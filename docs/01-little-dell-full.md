@@ -5,7 +5,7 @@
 **Site:** Little Dell Reservoir, Parleys Canyon, Salt Lake County, Utah
 **Owner/operator:** Salt Lake City Department of Public Utilities (SLCDPU)
 **Date:** 17 August 2026
-**Companion drawings:** `assets/little-dell-site-plan.svg` (plan) · `assets/elevated-over-water-pv-section.svg` (cross-section)
+**Companion drawings:** `assets/little-dell-site-plan.svg` (plan) · `assets/elevated-over-water-pv-section.svg` (cross-section) · `assets/little-dell-ice-tolerant-scaffold.svg` (ice-tolerant scaffold) · `assets/little-dell-tilt-analysis.svg` (inclination)
 **Companion strategy document:** *Multifunction Solar on Utah's Public Waters and Working Lands*
 
 ---
@@ -164,6 +164,24 @@ Option V mounts two-sided modules vertically, facing east and west, in rows runn
 - **Against:** water reflects only 5–8% of light, so the rear faces gain little and output per MW falls; wide row spacing halves the capacity per acre; vertical faces carry larger wind loads onto the piles. Matching tilted output would need ≈137 [109, 176] acres of water under ~40 ft deep — more than the reservoir is likely to offer.
 - **Recommendation:** split Zone A into paired tilted and vertical blocks. The demonstration then measures evaporation, light, oxygen, snow and energy for both orientations at the same site.
 
+### 5.6 Engineering screening — inclination, wind and ice
+
+Full analysis: `docs/06-little-dell-engineering-tilt-wind-ice.md`. Medians with 95% uncertainty intervals.
+
+| Question | Finding |
+|---|---|
+| Best tilt, summer (June–August) | **11° [10, 12]** |
+| Best tilt per module, whole year | **39° [36, 43]** with snow losses; 34° without |
+| Best tilt, winter | 68° [64, 72] |
+| Best layout per acre (the binding limit here) | **East–west dual tilt at ≈10°**: 98% of maximum energy per acre, 1.21× the 12° south layout, lowest wind load |
+| Vertical bifacial vs 12° baseline, per module | 96% [90, 101] |
+| Wind (105 mph, Exposure D, 5,790 ft) | ≈20 psf; force per metre of row is 2.4× higher at 39° than at 12°, and 2.6× for portrait vertical rows |
+| Ice, typical winter maximum | ≈9 in; ≥ 12 in in about 1 winter in 4 |
+| Ice, 1-in-50 / 1-in-100 winter | ≈18.5 in / ≈20 in → **design 12 in operating, 20 in structural** |
+| Ice load, 0.6 m pile, 12 in ice | 200–270 kN bare; ≈100 kN with a conical collar |
+
+**Recommended structure:** long-span truss platforms (≈35 m × 60 m on 4–6 piles; ≈100–150 piles for Zone A instead of ≈310). Each pile carries a **pile-guided buoy collar**: a foam-filled HDPE downward-breaking cone that rides up and down with the ice, removing ice-jacking uplift and roughly halving the lateral load. Thermostat-switched bubblers serve as backup. A buoy-supported (floating) scaffold was considered and rejected: the modules would then rest on floats, and the ice would lock the buoys.
+
 ---
 
 ## 6. Drinking-Water Materials and Contamination-Control Protocol
@@ -203,9 +221,11 @@ Option V mounts two-sided modules vertically, facing east and west, in rows runn
 - Baseline water-quality monitoring for a **minimum of 12 months before installation** — this is what makes any subsequent claim defensible, and it is the single most common omission in over-water PV proposals.
 - Post-installation monitoring on the schedule in §9, with pre-registered thresholds and an agreed removal trigger (§11).
 
-### 6.4 Ice — the unresolved risk
+### 6.4 Ice
 
 At ≈5,790 ft, sheet ice will form. Elevating the array keeps ice off the modules, but the piles must carry **sheet-ice thrust** and resist **ice-jacking** — ice frozen to a pile lifting it as the stage rises, a known failure mode for piles in freezing reservoirs. Options are (a) embed piles deep enough to resist uplift and size them for thrust, (b) fit low-adhesion sleeves or ice collars at the waterline band, or (c) a bubbler system around pile groups, which adds equipment and energy demand. **This must be resolved analytically before Zone A is proposed to SLCDPU**, because it will otherwise be the first question a dam-safety engineer asks.
+
+**Quantified (December 2026):** typical winter maximum ≈9 in; ≥ 12 in in about 1 winter in 4; ≈18.5 in at 1-in-50 and ≈20 in at 1-in-100. Design for 12 in operating and 20 in structural ice. The recommended answer is pile-guided buoy collars on long-span platforms, with bubblers as backup — see §5.6 and `docs/06-little-dell-engineering-tilt-wind-ice.md`.
 
 ### 6.5 Snow
 
@@ -331,7 +351,7 @@ An owner who can revoke cheaply approves more readily than one who cannot. Desig
 | ID | Risk | Likelihood | Consequence | Mitigation |
 |---|---|---|---|---|
 | R-1 | SLCDPU declines on contamination-risk grounds | **High** | Project ends | Materials protocol (§6); build the evidence base at a non-culinary site first (§14) |
-| R-2 | Ice thrust or ice-jacking damage to piles | **High** | Structural failure, debris in a culinary source | Ice analysis before proposing; embedment, low-adhesion sleeves or bubblers; §11 removal trigger |
+| R-2 | Ice thrust or ice-jacking damage to piles | **High** | Structural failure, debris in a culinary source | Design ice 12 in operating / 20 in structural; pile-guided buoy collars (downward-breaking cones) on long-span platforms; bubbler backup; instrumented prototype pile; §11 removal trigger |
 | R-3 | Interconnection capacity inadequate at build-out scale | Medium-high | Zone B/C uneconomic | Confirm early; phase to match available capacity; pursue retail-offset structure |
 | R-4 | Public/recreation opposition on viewshed grounds | **High** | Delay, political defeat | Visual simulations, coverage cap, siting away from the overlook axis, early engagement |
 | R-5 | Evaporation benefit measures far below assumption | Medium | Credibility damage if oversold | Do not lead with the water claim (§4.4); measure before claiming |

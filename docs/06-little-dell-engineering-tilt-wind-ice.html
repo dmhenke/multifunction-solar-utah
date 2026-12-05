@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-setting="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Dell — engineering: tilt, wind and ice — Multifunction Solar on Utah's Public Waters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700|Spectral:400,500,600,700|JetBrains+Mono:400,500&display=swap"
+    />
+    <script>
+      // Applied before first paint to avoid a flash of the wrong theme.
+      (function () {
+        var setting = "system";
+        try {
+          setting = localStorage.getItem("theme-setting") || "system";
+        } catch (e) {
+          /* storage unavailable — fall back to system */
+        }
+        var resolved =
+          setting === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : setting;
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-setting", setting);
+      })();
+    </script>
+    <style>
+      /* ---------------------------------------------------------------
+       * Theme variables — mirrors the al-folio clinical-teal palette used
+       * on davidhenke.github.io (_sass/_variables.scss, _sass/_themes.scss).
+       * --------------------------------------------------------------- */
+      :root {
+        color-scheme: light;
+        --global-bg-color: #ffffff;
+        --global-code-bg-color: rgba(181, 9, 172, 0.05);
+        --global-text-color: #000000;
+        --global-text-color-light: #828282;
+        --global-theme-color: #0d9488;
+        --global-hover-color: #0f766e;
+        --global-hover-text-color: #ffffff;
+        --global-footer-bg-color: #1c1c1d;
+        --global-footer-text-color: #e8e8e8;
+        --global-footer-link-color: #ffffff;
+        --global-divider-color: rgba(0, 0, 0, 0.1);
+        --global-card-bg-color: #ffffff;
+        --global-highlight-color: #b71c1c;
+        --global-surface-color: #fbfbfc;
+
+        --global-warning-block: #e7c000;
+        --global-warning-block-bg: #fff8d8;
+        --global-warning-block-text: #6b5900;
+        --global-warning-block-title: #b29400;
+        --global-danger-block: #cc0000;
+        --global-danger-block-bg: #ffe0e0;
+        --global-danger-block-text: #660000;
+        --global-danger-block-title: #cc0000;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --global-bg-color: #1c1c1d;
+        --global-code-bg-color: #2c3237;
+        --global-text-color: #e8e8e8;
+        --global-text-color-light: #828282;
+        --global-theme-color: #2dd4bf;
+        --global-hover-color: #2dd4bf;
+        --global-hover-text-color: #1c1c1d;
+        --global-footer-bg-color: #e8e8e8;
+        --global-footer-text-color: #1c1c1d;
+        --global-footer-link-color: #000000;
+        --global-divider-color: #424246;
+        --global-card-bg-color: #212529;
+        --global-highlight-color: #ff6b6b;
+        --global-surface-color: #161617;
+
+        --global-warning-block: #e7c000;
+        --global-warning-block-bg: #6b5900;
+        --global-warning-block-text: #fff2af;
+        --global-warning-block-title: #fff8d8;
+        --global-danger-block: #cc0000;
+        --global-danger-block-bg: #660000;
+        --global-danger-block-text: #ffb9b9;
+        --global-danger-block-title: #ffe0e0;
+      }
+
+      /* ----- Base ---------------------------------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-feature-settings: "kern", "liga", "cv02", "cv03", "cv04", "cv11";
+        letter-spacing: 0.005em;
+        line-height: 1.7;
+        color: var(--global-text-color);
+        background-color: var(--global-bg-color);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Spectral", Georgia, "Times New Roman", serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--global-text-color);
+      }
+
+      code,
+      pre,
+      kbd,
+      tt {
+        font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.86em;
+        background-color: var(--global-code-bg-color);
+        padding: 0.15rem 0.4rem;
+        border-radius: 3px;
+      }
+
+      a {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+
+      /* ----- Navbar -------------------------------------------------- */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        padding: 0.85rem 1.5rem;
+        background-color: color-mix(in srgb, var(--global-bg-color) 88%, transparent);
+        backdrop-filter: saturate(180%) blur(12px);
+        -webkit-backdrop-filter: saturate(180%) blur(12px);
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .navbar__brand {
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--global-text-color);
+      }
+
+      .navbar__brand:hover {
+        color: var(--global-theme-color);
+      }
+
+      .navbar__links {
+        display: flex;
+        gap: 1.25rem;
+        margin-left: auto;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .navbar__links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--global-text-color);
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .navbar__links a:hover,
+      .navbar__links a.is-current {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 0.35rem;
+        color: var(--global-text-color);
+        transition: color 0.18s ease;
+      }
+
+      .theme-toggle:hover {
+        color: var(--global-theme-color);
+      }
+
+      /* ----- Page header --------------------------------------------- */
+      .page-header {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3.25rem 1.5rem 1.75rem;
+      }
+
+      .page-header__eyebrow {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--global-theme-color);
+        margin-bottom: 0.6rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.4rem;
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+      }
+
+      .page-header p {
+        font-size: 1.08rem;
+        color: var(--global-text-color-light);
+        max-width: 62ch;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem 3rem;
+      }
+
+      /* ----- Tabs ---------------------------------------------------- */
+      .tabs {
+        display: flex;
+        gap: 0.25rem;
+        border-bottom: 1px solid var(--global-divider-color);
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .tab-button {
+        background: transparent;
+        border: none;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--global-text-color-light);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .tab-button:hover {
+        color: var(--global-theme-color);
+      }
+
+      .tab-button.active {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.25s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ----- Content card -------------------------------------------- */
+      .content {
+        background-color: var(--global-card-bg-color);
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+        padding: 2.25rem;
+      }
+
+      .content h2 {
+        font-size: 1.75rem;
+        margin-top: 2.2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .content h2:first-child {
+        margin-top: 0;
+      }
+
+      .content h3 {
+        font-size: 1.28rem;
+        margin-top: 1.9rem;
+        margin-bottom: 0.7rem;
+        color: var(--global-theme-color);
+      }
+
+      .content p {
+        margin-bottom: 1rem;
+      }
+
+      .content ul,
+      .content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .content li {
+        margin-bottom: 0.45rem;
+      }
+
+      .content em {
+        color: var(--global-text-color-light);
+      }
+
+      /* Understated teal underline that thickens on hover. */
+      .content a {
+        background-image: linear-gradient(var(--global-theme-color), var(--global-theme-color));
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 100% 1px;
+        transition: background-size 0.2s ease;
+      }
+
+      .content a:hover {
+        background-size: 100% 2px;
+      }
+
+      /* ----- Tables --------------------------------------------------- */
+      .content table {
+        width: 100%;
+        margin: 1.5rem 0;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+      }
+
+      .content table th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--global-text-color-light);
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 2px solid var(--global-divider-color);
+      }
+
+      .content table td {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--global-divider-color);
+        vertical-align: top;
+      }
+
+      .content table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .content table tbody tr:hover {
+        background-color: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      /* ----- Callout blocks ------------------------------------------- */
+      .alert,
+      .note {
+        margin: 1.75rem 0;
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      .alert {
+        border-left: 3px solid var(--global-danger-block);
+        background-color: var(--global-danger-block-bg);
+        color: var(--global-danger-block-text);
+      }
+
+      .alert strong {
+        color: var(--global-danger-block-title);
+      }
+
+      .note {
+        border-left: 3px solid var(--global-warning-block);
+        background-color: var(--global-warning-block-bg);
+        color: var(--global-warning-block-text);
+      }
+
+      .note strong {
+        color: var(--global-warning-block-title);
+      }
+
+      .caution {
+        color: var(--global-highlight-color);
+      }
+
+      /* ----- Diagrams -------------------------------------------------- */
+      .diagram {
+        margin: 2rem 0;
+        text-align: center;
+      }
+
+      .diagram img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid var(--global-divider-color);
+        background-color: #ffffff;
+      }
+
+      /* ----- Ecological impact report ------------------------------- */
+      .eco {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--global-divider-color);
+      }
+
+      .eco__scope,
+      .eco__sources {
+        color: var(--global-text-color-light);
+        font-size: 0.92rem;
+      }
+
+      .eco-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.9rem;
+        margin: 1.5rem 0 2rem;
+      }
+
+      .content a.eco-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+        background-color: var(--global-surface-color);
+        color: var(--global-text-color);
+        text-decoration: none;
+        border-bottom: 1px solid var(--global-divider-color);
+        transition: border-color 0.15s ease;
+      }
+
+      .content a.eco-card:hover {
+        border-color: var(--global-theme-color);
+      }
+
+      .eco-card__icon {
+        font-size: 1.4rem;
+        color: var(--global-theme-color);
+        line-height: 1;
+      }
+
+      .eco-card__title {
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+
+      .eco-card__tally {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.05rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+
+      .badge--beneficial {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+
+      .badge--adverse {
+        color: var(--global-danger-block-title);
+        background-color: var(--global-danger-block-bg);
+      }
+
+      .badge--mixed {
+        color: var(--global-warning-block-text);
+        background-color: var(--global-warning-block-bg);
+      }
+
+      .badge--neutral {
+        color: var(--global-text-color-light);
+        border-color: var(--global-divider-color);
+      }
+
+      .eco-matrix td:nth-child(3) {
+        white-space: nowrap;
+      }
+
+      details.eco-domain {
+        margin: 1rem 0;
+        padding: 0.4rem 1.1rem 0.6rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+      }
+
+      details.eco-domain summary {
+        cursor: pointer;
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 0.4rem 0;
+        color: var(--global-text-color);
+      }
+
+      details.eco-domain summary span {
+        color: var(--global-theme-color);
+        margin-right: 0.3rem;
+      }
+
+      details.eco-domain[open] summary {
+        margin-bottom: 0.4rem;
+      }
+
+      /* ----- Quantitative projections ---------------------------------- */
+      .proj h4 {
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 1.6rem 0 0.4rem;
+        color: var(--global-theme-color);
+      }
+
+      .proj-table td.ui {
+        font-family: "JetBrains Mono", Menlo, monospace;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .proj-note {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--global-text-color-light);
+      }
+
+      .grade {
+        display: inline-block;
+        min-width: 1.4rem;
+        text-align: center;
+        padding: 0 0.35rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      .grade--A {
+        color: var(--global-text-color-light);
+      }
+
+      .grade--B {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+
+      .grade--C {
+        color: var(--global-warning-block-text);
+        background-color: var(--global-warning-block-bg);
+      }
+
+      /* ----- Ecology tab ------------------------------------------------ */
+      .eco-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .content .eco-jump a {
+        padding: 0.3rem 0.8rem;
+        border: 1px solid var(--global-theme-color);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        border-bottom-width: 1px;
+      }
+
+      .content .eco-jump a:hover {
+        background-color: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+      }
+
+      .eco-compare th[scope="row"] {
+        white-space: nowrap;
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.05rem;
+        vertical-align: top;
+      }
+
+      .eco-compare td {
+        vertical-align: top;
+        width: 45%;
+      }
+
+      .eco-compare__icon {
+        color: var(--global-theme-color);
+      }
+
+      .eco-compare__tally {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.5rem;
+      }
+
+      .eco-compare .ui,
+      .proj-table .ui {
+        font-family: "JetBrains Mono", Menlo, monospace;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .eco__na {
+        color: var(--global-text-color-light);
+      }
+
+      /* ----- Footer ---------------------------------------------------- */
+      footer.site-footer {
+        background-color: var(--global-footer-bg-color);
+        color: var(--global-footer-text-color);
+        font-size: 0.88rem;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      footer.site-footer a {
+        color: var(--global-footer-link-color);
+        text-decoration: underline;
+      }
+
+      footer.site-footer p + p {
+        margin-top: 0.4rem;
+        color: var(--global-footer-text-color);
+        opacity: 0.75;
+      }
+
+      @media (max-width: 600px) {
+        .page-header h1 {
+          font-size: 1.85rem;
+        }
+        .content {
+          padding: 1.4rem;
+        }
+      }
+    
+      .doc { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+      .doc__back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
+      .doc h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 1.2rem; }
+      .doc h2 { font-size: 1.55rem; margin: 2.4rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--global-divider-color); }
+      .doc h3 { font-size: 1.25rem; margin: 1.8rem 0 0.6rem; }
+      .doc h4 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; color: var(--global-theme-color); }
+      .doc p, .doc ul, .doc ol, .doc blockquote, .doc pre { margin-bottom: 1rem; }
+      .doc ul, .doc ol { padding-left: 1.6rem; }
+      .doc li { margin-bottom: 0.35rem; }
+      .doc hr { border: 0; border-top: 1px solid var(--global-divider-color); margin: 2rem 0; }
+      .doc blockquote { border-left: 3px solid var(--global-theme-color); padding: 0.4rem 1rem; color: var(--global-text-color-light); }
+      .doc pre { overflow-x: auto; padding: 1rem; border-radius: 8px; background: var(--global-code-bg-color); }
+      .doc pre code { background: none; padding: 0; }
+      .doc img { max-width: 100%; height: auto; border: 1px solid var(--global-divider-color); border-radius: 8px; background: #fff; margin: 0.5rem 0 1.2rem; }
+      .doc table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; display: block; overflow-x: auto; }
+      .doc th, .doc td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--global-divider-color); text-align: left; vertical-align: top; }
+      .doc th { font-weight: 600; border-bottom-width: 2px; }
+      .doc a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+      .doc__nav { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar__brand" href="https://dmhenke.github.io/davidhenke2.github.io/">David Henke</a>
+      <div class="navbar__links">
+        <a href="https://dmhenke.github.io/davidhenke2.github.io/">about</a>
+        <a href="https://dmhenke.github.io/davidhenke2.github.io/projects/">projects</a>
+        <a href="https://github.com/dmhenke/multifunction-solar-utah">repository</a>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light, dark, or system colour theme"
+          title="Toggle theme"
+        >
+          <span id="theme-icon" aria-hidden="true">&#9788;</span>
+        </button>
+      </div>
+    </nav>
+    <main class="doc">
+      <a class="doc__back" href="../index.html">&larr; Back to the site</a>
+<h1>Little Dell Reservoir — Engineering Screening: Module Inclination, Wind and Ice</h1>
+<p><strong>Date:</strong> 5 December 2026
+<strong>Design basis:</strong> modules on racks several feet above the water, carried on piles fixed in the reservoir bed; nothing rests on the water.
+<strong>Method:</strong> Monte Carlo screening models in <a href="../analysis/little_dell_engineering.R">analysis/little_dell_engineering.R</a> (base R reference), executed with the numpy ports in <code>analysis/</code> (results in <a href="../analysis/little_dell_engineering_results.json">analysis/little_dell_engineering_results.json</a>). Intervals are 95% uncertainty intervals over uncertain inputs, not sampling-based confidence intervals.
+<strong>Status:</strong> Screening only. Final design needs ASCE 7 wind analysis with wind-tunnel testing, USACE ice-engineering methods with site ice measurements, and a full PV performance simulation.</p>
+<hr />
+<h2>1. Module inclination</h2>
+<p><img alt="Module inclination versus energy at Little Dell" src="../assets/little-dell-tilt-analysis.svg" /></p>
+<p><strong>Model.</strong> Monthly-mean solar geometry for 40.785° N; Erbs diffuse fraction; Collares-Pereira &amp; Rabl hourly split; HDKR sky model. Monthly clearness indices are calibrated so modelled global horizontal irradiation is ≈1,750 kWh/m²/yr, matching the published ≈1,739 kWh/m²/yr for Salt Lake City (≈1.9 kWh/m²/day in January, ≈7.8 in June). Water albedo 0.05–0.08; winter ice-and-snow albedo 0.25–0.70; snow-cover losses on low-tilt faces (15–45% of December–February output at 0°, falling to zero at 40–60°). Online solar tools (NREL PVWatts, NASA POWER) could not be queried from this environment, so these results should be confirmed with them.</p>
+<h3>1.1 Optimal inclination by objective (south-facing)</h3>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Optimal tilt, median [95% UI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual energy per module, including snow losses</td>
+<td><strong>39° [36, 43]</strong></td>
+</tr>
+<tr>
+<td>Annual energy per module, no snow losses</td>
+<td>34° [32, 35]</td>
+</tr>
+<tr>
+<td>Summer energy per module (June–August)</td>
+<td><strong>11° [10, 12]</strong></td>
+</tr>
+<tr>
+<td>Winter energy per module (December–February)</td>
+<td>68° [64, 72]</td>
+</tr>
+<tr>
+<td>Annual energy per acre (rows spaced for no shading at 10:00 on 21 December)</td>
+<td>Near flat; practical minimum 5–10° for rain and snow drainage</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 Relative output of candidate configurations</h3>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Per module (vs 39° optimum)</th>
+<th>Per acre</th>
+<th>Wind force vs 12°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South 12° (current baseline)</td>
+<td>92% [89, 94]</td>
+<td>81% of maximum</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>South 25°</td>
+<td>98% [96, 99]</td>
+<td>66%</td>
+<td>1.78</td>
+</tr>
+<tr>
+<td>South 39° (per-module optimum)</td>
+<td>100%</td>
+<td>57%</td>
+<td>2.36</td>
+</tr>
+<tr>
+<td><strong>East–west dual tilt 10°</strong> (back-to-back pairs)</td>
+<td>84% [81, 85]</td>
+<td><strong>98% of maximum — 1.21× the 12° south layout</strong></td>
+<td>0.85 per side</td>
+</tr>
+<tr>
+<td>Vertical bifacial, east/west-facing</td>
+<td>88% [83, 93]; 96% [90, 101] of the 12° baseline</td>
+<td>low (wide row spacing)</td>
+<td>2.61 (portrait) / 1.31 (landscape)</td>
+</tr>
+</tbody>
+</table>
+<p>At 12°, 38% of annual energy arrives in June–August, versus 32% at 39°. That matches the evaporation season and Utah's summer peak demand.</p>
+<h3>1.3 Predicted optimal inclination for Little Dell</h3>
+<p>The per-module optimum (≈39°) is the wrong target here, for two reasons. Usable water is limited by pile depth (≲ 40 ft), so <strong>energy per acre</strong> is the binding measure. And wind load rises steeply with tilt.</p>
+<ul>
+<li><strong>Recommended: east–west dual tilt at ≈10°.</strong> It gives 98% of the maximum energy per acre (21% more than 12° south rows), carries the lowest wind load, and sheds rain. Its cost is snow losses and per-module output (84% of optimum). It also shades more water, so it saves more evaporation and cuts more light; the ecological model should be re-run for this layout before it is adopted.</li>
+<li><strong>If module count or cost becomes binding:</strong> south ≈25°. It keeps 98% of per-module output for 1.8× the 12° wind load, against 2.4× at 39°.</li>
+<li><strong>Vertical bifacial:</strong> this model gives 96% [90, 101] of the 12° baseline per module, at the high end of the 78–102% range assumed in the ecological projections. The vertical-option energy figures there are therefore about 6% conservative.</li>
+</ul>
+<hr />
+<h2>2. Wind and the sail effect</h2>
+<p><strong>Design basis.</strong> Basic wind speed 105 mph (Salt Lake City, Risk Category II, ASCE 7-22). Exposure D over open water. Ground-elevation factor Ke ≈ 0.81 at 5,790 ft. Velocity pressure ≈ <strong>20 psf (0.96 kPa)</strong> at 15 ft. Canyon channelling along Dell Creek and Parleys Canyon east winds may raise local design pressures; this needs on-site anemometry and a site-specific topographic and wind study.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Normal force per metre of row</th>
+<th>Overturning moment per metre</th>
+<th>Force vs 12°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South 12°, 2.0 m module chord</td>
+<td>1.03 kN/m</td>
+<td>0.21 kN·m/m</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>South 25°</td>
+<td>1.83 kN/m</td>
+<td>0.77 kN·m/m</td>
+<td>1.78</td>
+</tr>
+<tr>
+<td>South 39°</td>
+<td>2.43 kN/m</td>
+<td>1.53 kN·m/m</td>
+<td>2.36</td>
+</tr>
+<tr>
+<td>East–west dual tilt 10°, per side</td>
+<td>0.88 kN/m</td>
+<td>0.15 kN·m/m</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>Vertical, portrait (2.2 m high)</td>
+<td>2.69 kN/m</td>
+<td>2.96 kN·m/m</td>
+<td>2.61</td>
+</tr>
+<tr>
+<td>Vertical, landscape (1.1 m high)</td>
+<td>1.35 kN/m</td>
+<td>0.74 kN·m/m</td>
+<td>1.31</td>
+</tr>
+</tbody>
+</table>
+<p><em>Force coefficients for tilted plates use Hoerner's flat-plate relation (a relative indicator, not a code value). Vertical rows use a freestanding-wall coefficient of 1.5. Final design must use ASCE 7 provisions and wind-tunnel data (ASCE 49).</em></p>
+<h3>2.1 Does tilting or offsetting the panels help?</h3>
+<ul>
+<li><strong>Lowering the tilt is the single most effective measure.</strong> Normal force at 12° is 0.42× that at 39°.</li>
+<li><strong>Alternating ("offset") east–west pairs</strong> form a low, closed ridge that carries the least force (0.85× per side) and braces itself.</li>
+<li><strong>Small tilts off vertical do almost nothing.</strong> A plate inclined more than about 40° to the wind is fully stalled, so tilting a vertical module to 75–80° barely changes its load. The load only falls meaningfully below about 30°.</li>
+<li><strong>Offsetting modules with gaps</strong> (staggered, porous rows) helps modestly against drag and more against uplift. The ASCE porosity factor gives 0.91 of the solid-panel load at 20% open area and 0.84 at 30%. Gaps also break up the correlation of gust peaks along a row.</li>
+</ul>
+<h3>2.2 Other ways to reduce the sail effect</h3>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Typical effect</th>
+<th>Fit at Little Dell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Porous perimeter wind fence</td>
+<td>Steady loads reduced up to tenfold; ≈2.5× net once added turbulence is counted (NASA, 1980)</td>
+<td>Good on the windward edges; visual impact</td>
+</tr>
+<tr>
+<td>Edge deflectors or fairings</td>
+<td>Up to 50% uplift reduction in rooftop wind-tunnel tests</td>
+<td>Good for edge rows</td>
+</tr>
+<tr>
+<td>Array sheltering</td>
+<td>Interior rows carry ≈0.3–0.6 of edge-row load</td>
+<td>Keep blocks compact; heavier edge rows only</td>
+</tr>
+<tr>
+<td>Single-module-high vertical rows</td>
+<td>Half the force, a quarter of the overturning moment</td>
+<td>Recommended for any vertical block</td>
+</tr>
+<tr>
+<td>Align vertical rows with the dominant wind</td>
+<td>North–south rows run roughly parallel to the Dell Creek valley axis</td>
+<td>Confirm with anemometry; Parleys east winds may cross them</td>
+</tr>
+<tr>
+<td>Stiff, damped connections</td>
+<td>Avoid vortex-shedding and galloping resonance</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Skirts that block flow beneath the array</td>
+<td>Reduce uplift</td>
+<td><strong>Not recommended</strong> — they defeat the open-air surface that keeps oxygen up</td>
+</tr>
+<tr>
+<td>Hinged or tracking modules that stow flat</td>
+<td>Large reductions</td>
+<td>Not for a first phase over a culinary source</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Ice: typical and maximum</h2>
+<p><strong>Model.</strong> Daily air temperatures simulated for 20,000 winters, built from Mountain Dell Dam's NOAA 1991–2020 normals (5,420 ft, ≈2.5 miles away). Monthly means are −0.8 °C in December, −1.3 °C in January and +1.3 °C in February. Adjustments: −0.5 ± 0.7 °C for Little Dell's higher elevation (partly offset by valley inversions); a whole-winter anomaly with an SD of 2 °C; day-to-day SD of 3.5–5.5 °C. Freeze-up occurs once the 7-day mean falls below −2 °C after 1 December, plus 0–21 days for the deep reservoir to lose heat. Ice then grows by the Stefan relation h = α√FDD with α = 1.7–2.4 cm/(°C·day)^0.5 (lake ice with snow cover), and thaw days erode it.</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Annual maximum ice thickness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical winter (median)</td>
+<td><strong>≈9 in</strong></td>
+</tr>
+<tr>
+<td>1 winter in 10</td>
+<td>≈15 in</td>
+</tr>
+<tr>
+<td>1 winter in 50</td>
+<td><strong>≈18.5 in</strong></td>
+</tr>
+<tr>
+<td>1 winter in 100</td>
+<td>≈20 in</td>
+</tr>
+<tr>
+<td>Probability a winter reaches ≥ 12 in</td>
+<td>≈25%</td>
+</tr>
+<tr>
+<td>Probability a winter reaches ≥ 18 in</td>
+<td>≈2.6%</td>
+</tr>
+<tr>
+<td>Winters without full ice cover</td>
+<td>≈4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Context.</strong> Jordanelle, in the colder Heber Valley at ~6,200 ft, has reported 16 in and, in the severe winter of 2022–23, 28 in. Steinaker has reported 5–10 in. Little Dell sits between these. <strong>12 in is therefore a typical-to-heavy winter, not a maximum.</strong> Recommended values are 12 in as the <em>operating</em> ice thickness and <strong>20 in for structural design</strong>, both to be replaced with site measurements from at least two winters.</p>
+<h3>3.1 Ice loads on one pile (kN; 1 kN ≈ 0.225 kip)</h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>0.6 m pile, 12 in ice</th>
+<th>0.9 m pile, 12 in ice</th>
+<th>0.6 m pile, 18.5 in ice (1-in-50)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crushing, frozen-in thermal expansion</td>
+<td>200 [98, 305]</td>
+<td>260 [130, 400]</td>
+<td>370 [180, 555]</td>
+</tr>
+<tr>
+<td>Crushing, moving sheet or break-up floes</td>
+<td>270 [160, 380]</td>
+<td>355 [210, 500]</td>
+<td>495 [295, 695]</td>
+</tr>
+<tr>
+<td><strong>With a conical (flexural-failure) collar</strong></td>
+<td><strong>100 [55, 170]</strong></td>
+<td>135 [72, 225]</td>
+<td>190 [100, 310]</td>
+</tr>
+<tr>
+<td>Adfreeze uplift on a bare pile if the stage rises under ice</td>
+<td>350 [130, 565]</td>
+<td>520 [190, 850]</td>
+<td>535 [195, 870]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Crushing uses the Korzhavin equation, F = k1 k2 k3 h w σc, with σc of 0.3–1.0 MPa (thermal) and 1.0–2.5 MPa (moving ice). The collar is taken to carry 25–50% of the crushing load, an assumption to be confirmed by test. Adfreeze bond strength is 0.2–1.0 MPa on bare concrete or steel. Whether the stage changes under ice depends on SLCDPU's winter operating rule — a data gap.</em></p>
+<hr />
+<h2>4. Proposal: ice-tolerant scaffold with pile-guided buoy collars</h2>
+<p><img alt="Ice-tolerant scaffold with pile-guided buoy collars" src="../assets/little-dell-ice-tolerant-scaffold.svg" /></p>
+<h3>Option A — fixed scaffold with buoy collars (recommended)</h3>
+<ul>
+<li><strong>Long-span scaffold.</strong> Truss platforms of about 35 m × 60 m, each on 4–6 piles, as in the HG14 "four-pile platform" design. Zone A needs about 24 platforms and roughly 100–150 piles, against ≈310 for short-span racks. That means far fewer places where ice meets the structure. Fewer, larger piles (≈0.9 m) are easier to protect.</li>
+<li><strong>Buoy collar on every pile.</strong></li>
+<li><strong>Construction:</strong> a foam-filled, rotomoulded HDPE collar (NSF/ANSI 61 for potable-water contact), about 1.6 m across at the waterline and about 1.4 m tall, sliding on UHMW-PE bearing pads.</li>
+<li><strong>Buoyancy:</strong> about 1.0–1.5 m³ of displacement against a mass of about 200–300 kg, so it floats at the waterline in open water.</li>
+<li><strong>Under ice:</strong> ice freezes to the collar, not the pile. When the stage rises or falls the collar rides with the sheet, which removes ice-jacking uplift.</li>
+<li><strong>Cone shape:</strong> the face is a <strong>downward-breaking cone</strong>, widest at the waterline. Advancing ice bends downward and breaks there, away from the racks, at roughly half the crushing load.</li>
+<li><strong>Travel:</strong> guide stops limit travel to the winter operating range.</li>
+<li><strong>Bubbler backup.</strong> One thermostat-switched diffuser (≈0.5–0.75 kW) per platform keeps a moat of open water around the pile group during cold snaps or if a collar is damaged. About 24 units running ≈1,200 hours a year use ≈16 MWh, about 0.2% of Zone A's output. Bubblers raise oxygen under the ice and mix locally. They must stay well away from the intake and carry open-water warning signs.</li>
+<li><strong>Clearance.</strong> Rack underside at least 6 ft above the maximum design water surface (flood-control pool plus surcharge, wave run-up and ice).</li>
+</ul>
+<h3>Option B — buoy-supported scaffold (not recommended)</h3>
+<p>The whole platform would float on pile-guided spar buoys and rise and fall with the stage. That tolerates stage change, but the modules would then rest on floats, contrary to the design basis. In winter the ice sheet locks the buoys, so the large waterline area carries full ice thrust.</p>
+<h3>Option C — bubblers only (backup, not primary)</h3>
+<p>Lowest capital cost. But a power outage during a cold snap would leave the bare piles exposed to full ice loads with no warning.</p>
+<h3>What must be confirmed before Zone A</h3>
+<ol>
+<li>SLCDPU's winter rule curve: does the stage change under ice, and by how much?</li>
+<li>On-site ice thickness and temperature measurements for at least two winters.</li>
+<li>A winter prototype test of one collar on an instrumented pile, with strain gauges.</li>
+<li>Dam-safety review of pile installation and of bubbler operation near the embankment.</li>
+<li>A site wind study, and wind-tunnel testing of the chosen layout.</li>
+</ol>
+<hr />
+<h2>5. What this changes in the Little Dell plan</h2>
+<ul>
+<li><strong>Zone A pairing:</strong> the "tilted" half of the paired demonstration should be <strong>east–west 10° dual tilt</strong>, compared against <strong>single-module-high vertical bifacial</strong> rows. Both sit on long-span platforms with buoy collars.</li>
+<li><strong>Ice is now quantified:</strong> 12 in operating and 20 in structural design ice, replacing the earlier "unresolved" statement.</li>
+<li><strong>Cost:</strong> collars, bubblers and long-span trusses are not yet priced. Carry a structural contingency until they are.</li>
+</ul>
+<hr />
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.slc.gov/buildingservices/wp-content/uploads/sites/9/2026/07/SLC-Design-Criteria-2024-IBC_IRC.pdf">Salt Lake City design criteria, 2024 IBC/IRC (basic wind speed)</a></li>
+<li><a href="https://FEMA.gov/sites/default/files/documents/fema_asce-7-22-wind-highlights_fact-sheet_2022.pdf">FEMA: ASCE 7-22 wind highlights</a></li>
+<li><a href="https://climate-charts.com/USA-Stations/UT/USC00425892.html">Mountain Dell Dam climate normals, NOAA 1991–2020 (Climate-Charts)</a></li>
+<li><a href="https://myperfectweather.com/api/cityinfo/49035Sal/degF/Average-Weather-in-Salt-Lake-City-Utah-United-States-Year-Round">Salt Lake City monthly solar radiation (MyPerfectWeather)</a></li>
+<li><a href="https://shrinkthatfootprint.com/average-solar-production-in-utah-usa/">Average solar production in Utah (NREL-based table), Shrink That Footprint</a></li>
+<li><a href="https://www.damtoolbox.org/images/8/8a/Ice_Engeering_USACE_Document.pdf">USACE EM 1110-2-1612, Ice Engineering</a></li>
+<li><a href="https://rwu.pressbooks.pub/oceanhydro/chapter/ice-loads/">Ice loads: crushing (Korzhavin) and flexural (cone) failure</a></li>
+<li><a href="https://openpolar.no/Record/ftdtic:ADA159350">CRREL: ice-induced vertical forces and jacking on piles</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stefan%27s_equation">Stefan's equation for ice growth</a></li>
+<li><a href="https://sportfishingreport.com/fish_reports/196634/jordanelle-reservoir-state-park-is-reporting-16-inches-of-ice.php">Jordanelle Reservoir State Park reports 16 inches of ice</a></li>
+<li><a href="https://www.sportfishingreport.com/fish_reports/196114/the-reservoir-is-now-fully-capped-with-an-ice-thickness-of-5-10-inches.php">Steinaker reservoir fully capped with 5–10 inches of ice</a></li>
+<li><a href="https://ntrs.nasa.gov/citations/19800003315">NASA (1980): wind loads on flat-plate photovoltaic arrays — fences and load alleviation</a></li>
+<li><a href="https://patents.google.com/patent/US9003739">Solar panel wind deflector — wind-tunnel uplift reduction (patent US9003739)</a></li>
+<li><a href="https://www.nrel.gov/docs/legosti/old/2169.pdf">SERI/Colorado State heliostat wind-load study — porosity and sheltering (NREL)</a></li>
+<li><a href="https://www.pv-magazine.com/2025/12/29/china-commissions-worlds-largest-1-gw-open-sea-offshore-solar-project/">China commissions 1 GW open-sea pile-mounted solar (HG14), pv magazine</a></li>
+<li><a href="https://arxiv.org/pdf/1709.10026">Optimization and performance of bifacial modules: global perspective, arXiv</a></li>
+</ul>
+      <p class="doc__nav"><strong>Other documents:</strong> <a href="00-overview.html">Strategy overview</a> · <a href="00-strategy-playbook.html">Strategy playbook</a> · <a href="01-little-dell-summary.html">Little Dell — summary</a> · <a href="01-little-dell-full.html">Little Dell — pre-feasibility site plan</a> · <a href="02-great-salt-lake-summary.html">Great Salt Lake — summary</a> · <a href="02-great-salt-lake-full.html">Great Salt Lake — pre-feasibility site plan</a> · <a href="03-little-dell-ecological-impact.html">Little Dell — ecological impact report</a> · <a href="04-great-salt-lake-ecological-impact.html">Great Salt Lake — ecological impact report</a> · <a href="05-quantitative-ecological-projections.html">Quantitative ecological projections</a><br />
+      <a href="06-little-dell-engineering-tilt-wind-ice.md">View markdown source</a></p>
+    </main>
+    <footer class="site-footer">
+      <p>Class 5 pre-feasibility documentation · Multifunction Solar on Utah's Public Waters and Working Lands</p>
+    </footer>
+    <script>
+      // ----- Theme toggle: system -> light -> dark, matching al-folio ---
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById("theme-toggle");
+        var icon = document.getElementById("theme-icon");
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var ICONS = { system: "◑", light: "☀", dark: "☽" };
+
+        function read() {
+          try {
+            return localStorage.getItem("theme-setting") || "system";
+          } catch (e) {
+            return "system";
+          }
+        }
+
+        function apply(setting) {
+          var resolved = setting === "system" ? (media.matches ? "dark" : "light") : setting;
+          root.setAttribute("data-theme", resolved);
+          root.setAttribute("data-theme-setting", setting);
+          icon.textContent = ICONS[setting];
+          toggle.title = "Theme: " + setting;
+        }
+
+        apply(read());
+
+        toggle.addEventListener("click", function () {
+          var order = ["system", "light", "dark"];
+          var next = order[(order.indexOf(read()) + 1) % order.length];
+          try {
+            localStorage.setItem("theme-setting", next);
+          } catch (e) {
+            /* storage unavailable — theme still applies for this page view */
+          }
+          apply(next);
+        });
+
+        media.addEventListener("change", function () {
+          if (read() === "system") apply("system");
+        });
+      })();
+    </script>
+  </body>
+</html>

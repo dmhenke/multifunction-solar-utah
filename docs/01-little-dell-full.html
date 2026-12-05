@@ -723,7 +723,7 @@
 <p><strong>Site:</strong> Little Dell Reservoir, Parleys Canyon, Salt Lake County, Utah
 <strong>Owner/operator:</strong> Salt Lake City Department of Public Utilities (SLCDPU)
 <strong>Date:</strong> 17 August 2026
-<strong>Companion drawings:</strong> <a href="../assets/little-dell-site-plan.svg">assets/little-dell-site-plan.svg</a> (plan) · <a href="../assets/elevated-over-water-pv-section.svg">assets/elevated-over-water-pv-section.svg</a> (cross-section)
+<strong>Companion drawings:</strong> <a href="../assets/little-dell-site-plan.svg">assets/little-dell-site-plan.svg</a> (plan) · <a href="../assets/elevated-over-water-pv-section.svg">assets/elevated-over-water-pv-section.svg</a> (cross-section) · <a href="../assets/little-dell-ice-tolerant-scaffold.svg">assets/little-dell-ice-tolerant-scaffold.svg</a> (ice-tolerant scaffold) · <a href="../assets/little-dell-tilt-analysis.svg">assets/little-dell-tilt-analysis.svg</a> (inclination)
 <strong>Companion strategy document:</strong> <em>Multifunction Solar on Utah's Public Waters and Working Lands</em></p>
 <hr />
 <h2>1. Status, Purpose and Limitations</h2>
@@ -1089,6 +1089,55 @@
 <li><strong>Against:</strong> water reflects only 5–8% of light, so the rear faces gain little and output per MW falls; wide row spacing halves the capacity per acre; vertical faces carry larger wind loads onto the piles. Matching tilted output would need ≈137 [109, 176] acres of water under ~40 ft deep — more than the reservoir is likely to offer.</li>
 <li><strong>Recommendation:</strong> split Zone A into paired tilted and vertical blocks. The demonstration then measures evaporation, light, oxygen, snow and energy for both orientations at the same site.</li>
 </ul>
+<h3>5.6 Engineering screening — inclination, wind and ice</h3>
+<p>Full analysis: <a href="06-little-dell-engineering-tilt-wind-ice.html">06-little-dell-engineering-tilt-wind-ice</a>. Medians with 95% uncertainty intervals.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best tilt, summer (June–August)</td>
+<td><strong>11° [10, 12]</strong></td>
+</tr>
+<tr>
+<td>Best tilt per module, whole year</td>
+<td><strong>39° [36, 43]</strong> with snow losses; 34° without</td>
+</tr>
+<tr>
+<td>Best tilt, winter</td>
+<td>68° [64, 72]</td>
+</tr>
+<tr>
+<td>Best layout per acre (the binding limit here)</td>
+<td><strong>East–west dual tilt at ≈10°</strong>: 98% of maximum energy per acre, 1.21× the 12° south layout, lowest wind load</td>
+</tr>
+<tr>
+<td>Vertical bifacial vs 12° baseline, per module</td>
+<td>96% [90, 101]</td>
+</tr>
+<tr>
+<td>Wind (105 mph, Exposure D, 5,790 ft)</td>
+<td>≈20 psf; force per metre of row is 2.4× higher at 39° than at 12°, and 2.6× for portrait vertical rows</td>
+</tr>
+<tr>
+<td>Ice, typical winter maximum</td>
+<td>≈9 in; ≥ 12 in in about 1 winter in 4</td>
+</tr>
+<tr>
+<td>Ice, 1-in-50 / 1-in-100 winter</td>
+<td>≈18.5 in / ≈20 in → <strong>design 12 in operating, 20 in structural</strong></td>
+</tr>
+<tr>
+<td>Ice load, 0.6 m pile, 12 in ice</td>
+<td>200–270 kN bare; ≈100 kN with a conical collar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended structure:</strong> long-span truss platforms (≈35 m × 60 m on 4–6 piles; ≈100–150 piles for Zone A instead of ≈310). Each pile carries a <strong>pile-guided buoy collar</strong>: a foam-filled HDPE downward-breaking cone that rides up and down with the ice, removing ice-jacking uplift and roughly halving the lateral load. Thermostat-switched bubblers serve as backup. A buoy-supported (floating) scaffold was considered and rejected: the modules would then rest on floats, and the ice would lock the buoys.</p>
 <hr />
 <h2>6. Drinking-Water Materials and Contamination-Control Protocol</h2>
 <p><strong>This is the section that determines whether the project happens.</strong> SLCDPU's institutional risk calculus reduces to one question: does this introduce a contamination pathway into a culinary source? The correct response is not a probability argument. It is engineered elimination of the pathway, documented item by item.</p>
@@ -1188,8 +1237,9 @@
 <li>Baseline water-quality monitoring for a <strong>minimum of 12 months before installation</strong> — this is what makes any subsequent claim defensible, and it is the single most common omission in over-water PV proposals.</li>
 <li>Post-installation monitoring on the schedule in §9, with pre-registered thresholds and an agreed removal trigger (§11).</li>
 </ul>
-<h3>6.4 Ice — the unresolved risk</h3>
+<h3>6.4 Ice</h3>
 <p>At ≈5,790 ft, sheet ice will form. Elevating the array keeps ice off the modules, but the piles must carry <strong>sheet-ice thrust</strong> and resist <strong>ice-jacking</strong> — ice frozen to a pile lifting it as the stage rises, a known failure mode for piles in freezing reservoirs. Options are (a) embed piles deep enough to resist uplift and size them for thrust, (b) fit low-adhesion sleeves or ice collars at the waterline band, or (c) a bubbler system around pile groups, which adds equipment and energy demand. <strong>This must be resolved analytically before Zone A is proposed to SLCDPU</strong>, because it will otherwise be the first question a dam-safety engineer asks.</p>
+<p><strong>Quantified (December 2026):</strong> typical winter maximum ≈9 in; ≥ 12 in in about 1 winter in 4; ≈18.5 in at 1-in-50 and ≈20 in at 1-in-100. Design for 12 in operating and 20 in structural ice. The recommended answer is pile-guided buoy collars on long-span platforms, with bubblers as backup — see §5.6 and <a href="06-little-dell-engineering-tilt-wind-ice.html">06-little-dell-engineering-tilt-wind-ice</a>.</p>
 <h3>6.5 Snow</h3>
 <p>Low tilt (10–15°) sheds snow poorly. Expect material winter production losses and specify structural snow loading accordingly. Do not model this site with a flat annual capacity factor.</p>
 <hr />
@@ -1471,7 +1521,7 @@
 <td>Ice thrust or ice-jacking damage to piles</td>
 <td><strong>High</strong></td>
 <td>Structural failure, debris in a culinary source</td>
-<td>Ice analysis before proposing; embedment, low-adhesion sleeves or bubblers; §11 removal trigger</td>
+<td>Design ice 12 in operating / 20 in structural; pile-guided buoy collars (downward-breaking cones) on long-span platforms; bubbler backup; instrumented prototype pile; §11 removal trigger</td>
 </tr>
 <tr>
 <td>R-3</td>
@@ -1561,7 +1611,7 @@
 </ol>
 <hr />
 <p><em>Class 5 pre-feasibility. Not for construction. All geometry schematic pending survey.</em></p>
-      <p class="doc__nav"><strong>Other documents:</strong> <a href="00-overview.html">Strategy overview</a> · <a href="00-strategy-playbook.html">Strategy playbook</a> · <a href="01-little-dell-summary.html">Little Dell — summary</a> · <a href="02-great-salt-lake-summary.html">Great Salt Lake — summary</a> · <a href="02-great-salt-lake-full.html">Great Salt Lake — pre-feasibility site plan</a> · <a href="03-little-dell-ecological-impact.html">Little Dell — ecological impact report</a> · <a href="04-great-salt-lake-ecological-impact.html">Great Salt Lake — ecological impact report</a> · <a href="05-quantitative-ecological-projections.html">Quantitative ecological projections</a><br />
+      <p class="doc__nav"><strong>Other documents:</strong> <a href="00-overview.html">Strategy overview</a> · <a href="00-strategy-playbook.html">Strategy playbook</a> · <a href="01-little-dell-summary.html">Little Dell — summary</a> · <a href="02-great-salt-lake-summary.html">Great Salt Lake — summary</a> · <a href="02-great-salt-lake-full.html">Great Salt Lake — pre-feasibility site plan</a> · <a href="03-little-dell-ecological-impact.html">Little Dell — ecological impact report</a> · <a href="04-great-salt-lake-ecological-impact.html">Great Salt Lake — ecological impact report</a> · <a href="05-quantitative-ecological-projections.html">Quantitative ecological projections</a> · <a href="06-little-dell-engineering-tilt-wind-ice.html">Little Dell — engineering: tilt, wind and ice</a><br />
       <a href="01-little-dell-full.md">View markdown source</a></p>
     </main>
     <footer class="site-footer">

@@ -27,28 +27,36 @@ All geometry is **schematic**. Contours, shorelines, bathymetry and infrastructu
 
 ```
 multifunction-solar-utah/
-├── index.html                          Tabbed site (Overview / Little Dell / Great Salt Lake)
+├── index.html                          Tabbed site (Overview / Little Dell / Great Salt Lake / Ecological Impact)
 ├── .nojekyll                           Serve files as-is on GitHub Pages
 ├── README.md
 ├── assets/
 │   ├── little-dell-site-plan.svg
 │   ├── great-salt-lake-solar-site-plan.svg
 │   ├── elevated-over-water-pv-section.svg
-│   └── module-orientation-options.svg
-└── docs/
-    ├── 00-overview.md                  Strategy summary
-    ├── 00-strategy-playbook.md         Full playbook: stakeholders, funding, counterarguments, R model
-    ├── 01-little-dell-summary.md
-    ├── 01-little-dell-full.md          Full site plan
-    ├── 02-great-salt-lake-summary.md
-    ├── 02-great-salt-lake-full.md      Full site plan
-    ├── 03-little-dell-ecological-impact.md
-    ├── 04-great-salt-lake-ecological-impact.md
-    └── 05-quantitative-ecological-projections.md
-analysis/
-├── ecological_projections.R            Monte Carlo model, base R (reference implementation)
-├── ecological_projections.py           numpy port used to generate the published results
-└── ecological_projections_results.csv  medians and 95% uncertainty intervals
+│   ├── module-orientation-options.svg
+│   ├── little-dell-tilt-analysis.svg          Energy vs module tilt (annual, summer, winter, per acre)
+│   └── little-dell-ice-tolerant-scaffold.svg  Fixed scaffold with pile-guided buoy collars
+├── docs/                               Markdown sources + rendered .html pages
+│   ├── 00-overview.md                  Strategy summary
+│   ├── 00-strategy-playbook.md         Full playbook: stakeholders, funding, counterarguments, R model
+│   ├── 01-little-dell-summary.md
+│   ├── 01-little-dell-full.md          Full site plan
+│   ├── 02-great-salt-lake-summary.md
+│   ├── 02-great-salt-lake-full.md      Full site plan
+│   ├── 03-little-dell-ecological-impact.md
+│   ├── 04-great-salt-lake-ecological-impact.md
+│   ├── 05-quantitative-ecological-projections.md
+│   └── 06-little-dell-engineering-tilt-wind-ice.md
+├── analysis/
+│   ├── ecological_projections.R            Ecological Monte Carlo model, base R (reference)
+│   ├── ecological_projections.py           numpy port used to generate the published results
+│   ├── ecological_projections_results.csv
+│   ├── little_dell_engineering.R           Tilt, wind and ice screening, base R (reference)
+│   ├── little_dell_tilt.py · little_dell_ice.py · little_dell_wind.py   numpy ports used for results
+│   └── little_dell_engineering_results.json
+└── tools/
+    └── render_docs.py                  Rebuilds docs/*.html from the markdown
 ```
 
 ---
@@ -110,6 +118,13 @@ Monte Carlo propagation (100,000 draws) of literature-based input distributions,
 | *Vertical option:* GSL avian fatalities, full build-out | ≈440 [73, 2,590] birds/yr |
 
 Evaporation suppression is set at ≈40% for an elevated, open-sided canopy — below the 44% measured under a full-scale floating array, because wind still passes beneath elevated panels. No lake measurement for elevated arrays exists, so all water figures are grade C. The Little Dell share of supply was also corrected from an early 0.02% to ≈0.08% of SLCDPU's annual delivery.
+
+### Little Dell engineering screening (tilt, wind, ice)
+
+- **Tilt:** summer optimum 11° [10, 12]; annual per-module optimum 39° [36, 43] with snow losses (34° without); winter 68°. Shallow water limits the area, so **east–west dual tilt at ≈10°** maximises energy per acre (1.21× the 12° south layout) with the lowest wind load.
+- **Wind:** ≈20 psf design pressure over water (105 mph, Exposure D, 5,790 ft). A 39° tilt or tall vertical rows carry 2.4–2.6× the 12° load. Mitigations: low tilt, east–west pairs, single-module-high vertical rows, porous perimeter fences, edge deflectors.
+- **Ice:** typical winter maximum ≈9 in; ≥ 12 in in 1 winter in 4; ≈20 in at 1-in-100 → design 12 in operating, 20 in structural.
+- **Structure:** long-span truss platforms on fewer piles, each fitted with a **pile-guided buoy collar** — a downward-breaking cone that rides with the ice (no ice-jacking) and roughly halves the lateral ice load. Bubblers serve as backup. A floating, buoy-supported scaffold was rejected.
 
 ### The strongest thesis in the portfolio
 

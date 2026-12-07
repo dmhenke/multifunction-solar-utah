@@ -681,6 +681,78 @@
           padding: 1.4rem;
         }
       }
+      /* ----- Section sidebar ("On this page") ------------------------ */
+      .layout {
+        max-width: 1320px;
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1000px);
+        gap: 2rem;
+        align-items: start;
+      }
+      .main-col { min-width: 0; }
+      .toc {
+        position: sticky;
+        top: 76px;
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
+        padding: 0.25rem 0.25rem 1rem 0;
+        font-size: 0.86rem;
+        border-right: 1px solid var(--global-divider-color);
+      }
+      .toc__label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--global-text-color-light);
+        margin: 0 0 0.2rem;
+      }
+      .toc__tab { font-weight: 600; color: var(--global-theme-color); margin: 0 0 0.7rem; line-height: 1.3; }
+      .toc ul { list-style: none; margin: 0; padding: 0; }
+      .toc li { margin: 0; }
+      .toc a {
+        display: block;
+        padding: 0.28rem 0.6rem 0.28rem 0.7rem;
+        border-left: 2px solid transparent;
+        color: var(--global-text-color-light);
+        text-decoration: none;
+        line-height: 1.3;
+      }
+      .toc li.lvl-3 a { padding-left: 1.5rem; font-size: 0.82rem; }
+      .toc a:hover { color: var(--global-theme-color); }
+      .toc a.active {
+        color: var(--global-theme-color);
+        border-left-color: var(--global-theme-color);
+        font-weight: 600;
+        background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+      }
+      .tab-content h2, .tab-content h3 { scroll-margin-top: 84px; }
+      @media (min-width: 1101px) {
+        .page-header { max-width: 1320px; padding-left: calc(1.5rem + 250px + 2rem); }
+      }
+      .toc-bar { display: none; }
+      @media (max-width: 1100px) {
+        .layout { display: block; max-width: 1000px; }
+        .toc { display: none; }
+        .toc-bar {
+          display: block;
+          position: sticky;
+          top: 58px;
+          z-index: 50;
+          margin: -1rem 0 1rem;
+          padding: 0.45rem 0.8rem;
+          font-size: 0.85rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 6px;
+          background-color: color-mix(in srgb, var(--global-bg-color) 92%, transparent);
+          backdrop-filter: blur(8px);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .toc-bar__tab { color: var(--global-text-color-light); }
+        .toc-bar__sec { color: var(--global-theme-color); font-weight: 600; }
+      }
     </style>
   </head>
   <body>
@@ -711,7 +783,13 @@
       </p>
     </header>
 
-    <div class="container">
+    <div class="container layout">
+      <aside class="toc" id="toc" aria-label="Sections on this tab">
+        <p class="toc__label">On this page</p>
+        <p class="toc__tab" id="toc-tab"></p>
+        <nav><ul id="toc-list"></ul></nav>
+      </aside>
+      <div class="main-col">
       <div class="tabs" role="tablist">
         <button class="tab-button active" data-tab="overview" role="tab" aria-selected="true" aria-controls="overview">
           Overview
@@ -735,6 +813,7 @@
           Precedents &amp; Talking Points
         </button>
       </div>
+      <div class="toc-bar" id="toc-bar" aria-live="polite"><span class="toc-bar__tab" id="toc-bar-tab"></span> › <span class="toc-bar__sec" id="toc-bar-sec"></span></div>
 
       <div id="overview" class="tab-content active" role="tabpanel">
         <div class="content">
@@ -2002,6 +2081,7 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
 
     <footer class="site-footer">
@@ -2052,6 +2132,79 @@
         if (document.getElementById(id)) { ev.preventDefault(); history.pushState(null, "", "#" + id); openTarget(id, true); }
       });
       openTarget(location.hash.slice(1), true);
+
+      // ----- Section sidebar: list h2/h3 of the active tab and track scroll position
+      (function () {
+        var list = document.getElementById("toc-list");
+        var tabLabel = document.getElementById("toc-tab");
+        var barTab = document.getElementById("toc-bar-tab");
+        var barSec = document.getElementById("toc-bar-sec");
+        var heads = [], links = [], used = {};
+        document.querySelectorAll("[id]").forEach(function (n) { used[n.id] = 1; });
+        function label(h) { return h.textContent.replace(/\s+/g, " ").trim(); }
+        function slug(t, prefix) {
+          var b = prefix + "-" + t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+          var id = b, i = 2;
+          while (used[id]) id = b + "-" + i++;
+          used[id] = 1;
+          return id;
+        }
+        // Give every section heading a stable id up front so deep links work on any tab
+        document.querySelectorAll(".tab-content").forEach(function (panel) {
+          panel.querySelectorAll("h2, h3").forEach(function (h) {
+            if (!h.id && !h.closest("table")) h.id = slug(label(h), panel.id);
+          });
+        });
+        function build() {
+          var panel = document.querySelector(".tab-content.active");
+          if (!panel) return;
+          var btn = document.querySelector('.tab-button[data-tab="' + panel.id + '"]');
+          var tabName = btn ? label(btn) : "";
+          tabLabel.textContent = tabName;
+          barTab.textContent = tabName;
+          list.innerHTML = "";
+          heads = []; links = [];
+          panel.querySelectorAll("h2, h3").forEach(function (h) {
+            if (h.closest("table")) return;
+            var li = document.createElement("li");
+            li.className = "lvl-" + h.tagName.charAt(1);
+            var a = document.createElement("a");
+            a.href = "#" + h.id;
+            a.textContent = label(h);
+            li.appendChild(a);
+            list.appendChild(li);
+            heads.push(h); links.push(a);
+          });
+          spy();
+        }
+        function spy() {
+          var cur = 0;
+          for (var i = 0; i < heads.length; i++) {
+            if (heads[i].getBoundingClientRect().top - 110 <= 0) cur = i; else break;
+          }
+          links.forEach(function (a, i) { a.classList.toggle("active", i === cur); });
+          if (heads[cur]) {
+            barSec.textContent = label(heads[cur]);
+            var a = links[cur], box = document.getElementById("toc");
+            if (a && box.offsetParent) {
+              var top = a.offsetTop, h = box.clientHeight;
+              if (top < box.scrollTop || top > box.scrollTop + h - 40) box.scrollTop = top - h / 3;
+            }
+          }
+        }
+        var ticking = false;
+        window.addEventListener("scroll", function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () { spy(); ticking = false; });
+        }, { passive: true });
+        window.addEventListener("resize", spy);
+        document.querySelectorAll(".tab-button").forEach(function (b) {
+          b.addEventListener("click", function () { setTimeout(build, 0); });
+        });
+        build();
+        if (location.hash) setTimeout(spy, 400);
+      })();
 
       // ----- Theme toggle: system -> light -> dark, matching al-folio ---
       (function () {

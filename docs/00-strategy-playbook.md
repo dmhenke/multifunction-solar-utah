@@ -71,7 +71,7 @@ If you lead with "agrivoltaics is a water-generation technology for the Great Sa
 
 - SLCDPU's institutional risk calculus is dominated by a single question: *does this introduce any contamination pathway into a culinary source?* Pile materials and coatings, pile installation (sediment disturbance), cabling, transformer dielectric fluid, and construction access are all contamination vectors in their frame. The elevated design removes floats from contact with the water, which helps. Your evidence package must be built primarily around this question — materials leachate testing (NSF/ANSI 61 analogues), spill containment, and failure modes — not around energy economics.
 - Highly visible, cherished viewshed (Little Mountain Pass; adjacent Little Dell Station, National Register of Historic Places, listed 1971). Expect a significant aesthetic/recreation constituency.
-- Substantial seasonal drawdown → variable water surface elevation complicates mooring design and slope anchoring.
+- Substantial seasonal drawdown → shallow-margin piles stand on exposed bed for part of the year, and rack height must be set from the flood-control pool, not the normal pool.
 - Winter access closure and Wasatch snow/ice loading.
 
 **Verdict:** A strong *second-stage* site. Not a first mover. The drinking-water framing that makes it attractive is the same framing that makes its owner maximally conservative.
@@ -231,15 +231,15 @@ Use this as the analytic spine. It computes, per candidate site, the joint energ
 ## Multifunction solar screening model -- base R
 ## Units: area [acres], evap [ft/yr], energy [MWh/yr], water [acre-feet/yr]
 
-fpv_screen <- function(site,
+owpv_screen <- function(site,   # elevated, pile-mounted over-water PV
                        surface_acres,          # full-pool water surface area
                        coverage_frac,          # fraction of surface covered by array
                        gross_evap_ft,          # gross annual lake evaporation depth
-                       evap_supp_frac = 0.80,  # floating basis; use ~0.40 for an elevated canopy
+                       evap_supp_frac = 0.40,  # elevated canopy; Beta(0.40, SD 0.12) in the Monte Carlo
                        density_mwdc_acre = 0.40,
-                       specific_yield = 1750,  # MWh per MW_dc per yr (SLC-region, tilt-dependent)
-                       cooling_uplift = 0.06,  # module-cooling yield gain over land-based
-                       capex_per_wdc = 1.55,   # floating basis; use ~2.10 for elevated, shallow-water piles
+                       specific_yield = 1650,  # MWh per MW_dc per yr (plan value; ~1,500 from the irradiance check)
+                       cooling_uplift = 0.00,  # any over-water cooling gain is already inside specific_yield
+                       capex_per_wdc = 2.10,   # elevated racks on shallow-water piles
                        opex_per_kwdc_yr = 22,  # $/kW_dc/yr
                        disc_rate = 0.06,
                        life_yr = 25,
@@ -286,10 +286,10 @@ joint_cost_of_water <- function(row, power_value_usd_mwh = 45,
 
 ## ---- Candidate sites -------------------------------------------------------
 sites <- rbind(
-  fpv_screen("Little Dell Reservoir",        surface_acres = 249,   coverage_frac = 0.25, gross_evap_ft = 3.0),
-  fpv_screen("Little Dell (10% coverage)",   surface_acres = 249,   coverage_frac = 0.10, gross_evap_ft = 3.0),
-  fpv_screen("WWTP lagoon (illustrative)",   surface_acres = 60,    coverage_frac = 0.60, gross_evap_ft = 4.2),
-  fpv_screen("Utah Lake (5% coverage)",      surface_acres = 96000, coverage_frac = 0.05, gross_evap_ft = 4.0)
+  owpv_screen("Little Dell Reservoir",        surface_acres = 249,   coverage_frac = 0.25, gross_evap_ft = 3.0),
+  owpv_screen("Little Dell (10% coverage)",   surface_acres = 249,   coverage_frac = 0.10, gross_evap_ft = 3.0),
+  owpv_screen("WWTP lagoon (illustrative)",   surface_acres = 60,    coverage_frac = 0.60, gross_evap_ft = 4.2),
+  owpv_screen("Utah Lake (5% coverage)",      surface_acres = 96000, coverage_frac = 0.05, gross_evap_ft = 4.0)
 )
 
 sites$net_cost_per_af <- vapply(seq_len(nrow(sites)),
@@ -298,9 +298,9 @@ sites$net_cost_per_af <- vapply(seq_len(nrow(sites)),
 print(sites, row.names = FALSE)
 ```
 
-> **Note (November 2026):** the defaults in this screening model reflect the earlier *floating* basis. For the elevated, pile-mounted design use `evap_supp_frac` ≈ 0.40 (the Monte Carlo projections in `analysis/ecological_projections.R` use Beta(mean 0.40, SD 0.12)) and `capex_per_wdc` ≈ 2.10 for shallow-water piles. That roughly halves the water saved and raises LCOE to about $105/MWh. The figures in this section are therefore upper-end illustrations.
+**What the default assumptions produce (verified numerically, elevated basis):** Little Dell at 25% coverage → ≈62 array acres, ≈24.9 MW_dc, ≈41,100 MWh/yr, ≈75 acre-feet/yr saved. Utah Lake at 5% coverage → ≈1,920 MW_dc. LCOE lands near **$118/MWh**; all cost charged to water would be ≈$44,000–62,000 per acre-foot, and the residual after crediting power at $45/MWh is roughly **$27,000–38,000 per acre-foot**. At a retail-displacement value of ≈$110/MWh the WWTP case falls to ≈$3,000 per acre-foot.
 
-**What the default assumptions actually produce (verified numerically):** Little Dell at 25% coverage → ≈62 array acres, ≈24.9 MW_dc, ≈46,200 MWh/yr, ≈149 acre-feet/yr saved. Utah Lake at 5% coverage → ≈1,920 MW_dc, which independently reproduces the ~2 GW figure Water Wise Solar Solutions presented to the Legislature — a useful cross-check that their arithmetic is sound. LCOE lands near **$81/MWh**, and the residual cost charged to water is roughly **$7,500–10,600 per acre-foot**.
+> *Discussion only:* the floating proposals before the Legislature assume higher evaporation suppression (≈0.8) and lower capital cost (≈$1.55/W_dc), which gives LCOE near $81/MWh and a residual near $7,500–10,600 per acre-foot. Those inputs are not used for this project; the comparison shows what the elevated design gives up in exchange for keeping floats out of drinking water.
 
 **Interpret that last number carefully, because it is the crux of the whole argument.** At a $45/MWh power value the project does not pay for itself on electrons alone, so a large residual falls on the water — a price far above what any Utah water buyer pays. Two structural conclusions follow:
 

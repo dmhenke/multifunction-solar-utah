@@ -310,7 +310,7 @@ Note that **H3 and H4 are framed as equivalence tests, not null-hypothesis tests
 
 **Caveat:** ≈$2.10/W_dc is an assumption for shallow-water piles; no US price data for pile-mounted over-water PV were found. It excludes ice-hardening, and it does **not** apply to deep-basin siting (Option 2, §5.2), which is unpriced and would cost several times more. Treat capital cost as the least certain number in this plan.
 
-Levelized cost lands near **$105/MWh** when the companion model's $81/MWh (at $1.55/W) is scaled to $2.10/W. At wholesale power values this does not pay for itself on electrons alone — which is precisely why §7 option 1 (retail-rate load offset) is the pivotal commercial question.
+Levelized cost lands near **$118/MWh** in the playbook's screening model run on the elevated basis ($2.10/W_dc, 1,650 kWh/kWp); at the ≈1,500 kWh/kWp yield check it is ≈$130/MWh. At wholesale power values this does not pay for itself on electrons alone — which is precisely why §7 option 1 (retail-rate load offset) is the pivotal commercial question.
 
 ---
 

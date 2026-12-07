@@ -716,5 +716,99 @@
    "Single-module-high vertical (landscape vs portrait)": "force 0.5, overturning moment 0.25",
    "Lower tilt 12\u00b0 vs 39\u00b0": "0.42 of normal force per metre of row"
   }
+ },
+ "seasonal_tilt": {
+  "Fixed 12\u00b0 (baseline)": {
+   "per_module_vs_fixed39": [
+    0.8990576321856174,
+    0.9194510368943305,
+    0.9371846044996759
+   ],
+   "per_acre_vs_fixed12": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Fixed 39\u00b0 (annual optimum)": {
+   "per_module_vs_fixed39": [
+    0.9999999999999998,
+    1.0,
+    1.0000000000000002
+   ],
+   "per_acre_vs_fixed12": [
+    0.6890270195762659,
+    0.7023163138537278,
+    0.7182470654257807
+   ]
+  },
+  "Two-position: 15\u00b0 Apr\u2013Sep / 60\u00b0 Oct\u2013Mar": {
+   "per_module_vs_fixed39": [
+    1.0557931699457206,
+    1.069746735428894,
+    1.0889364968512283
+   ],
+   "per_acre_vs_fixed12": [
+    0.6502779008706846,
+    0.6686365797200853,
+    0.6874064586045482
+   ]
+  },
+  "Three-position (notes): 20\u00b0 May\u2013Aug / 40\u00b0 Mar\u2013Apr & Sep\u2013Oct / 65\u00b0 Nov\u2013Feb": {
+   "per_module_vs_fixed39": [
+    1.0607440145707823,
+    1.072887198021403,
+    1.0891747045144113
+   ],
+   "per_acre_vs_fixed12": [
+    0.6478186500605375,
+    0.6650981683578264,
+    0.682434950059025
+   ]
+  },
+  "Three-position, winter vertical (notes' snow mode): 20 / 40 / 90\u00b0": {
+   "per_module_vs_fixed39": [
+    1.0397527761376315,
+    1.0557818603770106,
+    1.0734638796160518
+   ],
+   "per_acre_vs_fixed12": [
+    0.6881246303800389,
+    0.7079787184536778,
+    0.7282436701136661
+   ]
+  },
+  "Monthly optimum (upper bound)": {
+   "per_module_vs_fixed39": [
+    1.0722549116643145,
+    1.085968982813911,
+    1.1033400084331935
+   ],
+   "per_acre_vs_fixed12": [
+    0.6552237034265048,
+    0.674547028871261,
+    0.6945632503681956
+   ]
+  },
+  "_winter_share_of_annual_at_12deg": [
+   0.08974107116206666,
+   0.10652224214111294,
+   0.12138117185477093
+  ],
+  "_annual_POA_at_12deg_kWh_m2": [
+   1751.4949522750264,
+   1829.308511520955,
+   1909.235969000728
+  ],
+  "_snow_loss_annual_at_12deg": [
+   0.022129079932576574,
+   0.04207807224412091,
+   0.06639536548878226
+  ],
+  "_specific_yield_at_12deg_kWh_per_kWp": [
+   1396.0060103716532,
+   1495.5330491080351,
+   1616.5801000664223
+  ]
  }
 }

@@ -15,7 +15,8 @@ DOCS = [("00-overview", "Strategy overview"), ("00-strategy-playbook", "Strategy
         ("03-little-dell-ecological-impact", "Little Dell — ecological impact report"),
         ("04-great-salt-lake-ecological-impact", "Great Salt Lake — ecological impact report"),
         ("05-quantitative-ecological-projections", "Quantitative ecological projections"),
-        ("06-little-dell-engineering-tilt-wind-ice", "Little Dell — engineering: tilt, wind and ice")]
+        ("06-little-dell-engineering-tilt-wind-ice", "Little Dell — engineering: tilt, wind and ice"),
+        ("07-high-elevation-precedents-and-talking-points", "High-elevation precedents, critiques and talking points")]
 DOC_CSS = """
       .doc { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
       .doc__back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }

@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-setting="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>High-elevation precedents, critiques and talking points — Multifunction Solar on Utah's Public Waters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700|Spectral:400,500,600,700|JetBrains+Mono:400,500&display=swap"
+    />
+    <script>
+      // Applied before first paint to avoid a flash of the wrong theme.
+      (function () {
+        var setting = "system";
+        try {
+          setting = localStorage.getItem("theme-setting") || "system";
+        } catch (e) {
+          /* storage unavailable — fall back to system */
+        }
+        var resolved =
+          setting === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : setting;
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-setting", setting);
+      })();
+    </script>
+    <style>
+      /* ---------------------------------------------------------------
+       * Theme variables — mirrors the al-folio clinical-teal palette used
+       * on davidhenke.github.io (_sass/_variables.scss, _sass/_themes.scss).
+       * --------------------------------------------------------------- */
+      :root {
+        color-scheme: light;
+        --global-bg-color: #ffffff;
+        --global-code-bg-color: rgba(181, 9, 172, 0.05);
+        --global-text-color: #000000;
+        --global-text-color-light: #828282;
+        --global-theme-color: #0d9488;
+        --global-hover-color: #0f766e;
+        --global-hover-text-color: #ffffff;
+        --global-footer-bg-color: #1c1c1d;
+        --global-footer-text-color: #e8e8e8;
+        --global-footer-link-color: #ffffff;
+        --global-divider-color: rgba(0, 0, 0, 0.1);
+        --global-card-bg-color: #ffffff;
+        --global-highlight-color: #b71c1c;
+        --global-surface-color: #fbfbfc;
+
+        --global-warning-block: #e7c000;
+        --global-warning-block-bg: #fff8d8;
+        --global-warning-block-text: #6b5900;
+        --global-warning-block-title: #b29400;
+        --global-danger-block: #cc0000;
+        --global-danger-block-bg: #ffe0e0;
+        --global-danger-block-text: #660000;
+        --global-danger-block-title: #cc0000;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --global-bg-color: #1c1c1d;
+        --global-code-bg-color: #2c3237;
+        --global-text-color: #e8e8e8;
+        --global-text-color-light: #828282;
+        --global-theme-color: #2dd4bf;
+        --global-hover-color: #2dd4bf;
+        --global-hover-text-color: #1c1c1d;
+        --global-footer-bg-color: #e8e8e8;
+        --global-footer-text-color: #1c1c1d;
+        --global-footer-link-color: #000000;
+        --global-divider-color: #424246;
+        --global-card-bg-color: #212529;
+        --global-highlight-color: #ff6b6b;
+        --global-surface-color: #161617;
+
+        --global-warning-block: #e7c000;
+        --global-warning-block-bg: #6b5900;
+        --global-warning-block-text: #fff2af;
+        --global-warning-block-title: #fff8d8;
+        --global-danger-block: #cc0000;
+        --global-danger-block-bg: #660000;
+        --global-danger-block-text: #ffb9b9;
+        --global-danger-block-title: #ffe0e0;
+      }
+
+      /* ----- Base ---------------------------------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-feature-settings: "kern", "liga", "cv02", "cv03", "cv04", "cv11";
+        letter-spacing: 0.005em;
+        line-height: 1.7;
+        color: var(--global-text-color);
+        background-color: var(--global-bg-color);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Spectral", Georgia, "Times New Roman", serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--global-text-color);
+      }
+
+      code,
+      pre,
+      kbd,
+      tt {
+        font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.86em;
+        background-color: var(--global-code-bg-color);
+        padding: 0.15rem 0.4rem;
+        border-radius: 3px;
+      }
+
+      a {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+
+      /* ----- Navbar -------------------------------------------------- */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        padding: 0.85rem 1.5rem;
+        background-color: color-mix(in srgb, var(--global-bg-color) 88%, transparent);
+        backdrop-filter: saturate(180%) blur(12px);
+        -webkit-backdrop-filter: saturate(180%) blur(12px);
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .navbar__brand {
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--global-text-color);
+      }
+
+      .navbar__brand:hover {
+        color: var(--global-theme-color);
+      }
+
+      .navbar__links {
+        display: flex;
+        gap: 1.25rem;
+        margin-left: auto;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .navbar__links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--global-text-color);
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .navbar__links a:hover,
+      .navbar__links a.is-current {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 0.35rem;
+        color: var(--global-text-color);
+        transition: color 0.18s ease;
+      }
+
+      .theme-toggle:hover {
+        color: var(--global-theme-color);
+      }
+
+      /* ----- Page header --------------------------------------------- */
+      .page-header {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3.25rem 1.5rem 1.75rem;
+      }
+
+      .page-header__eyebrow {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--global-theme-color);
+        margin-bottom: 0.6rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.4rem;
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+      }
+
+      .page-header p {
+        font-size: 1.08rem;
+        color: var(--global-text-color-light);
+        max-width: 62ch;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem 3rem;
+      }
+
+      /* ----- Tabs ---------------------------------------------------- */
+      .tabs {
+        display: flex;
+        gap: 0.25rem;
+        border-bottom: 1px solid var(--global-divider-color);
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .tab-button {
+        background: transparent;
+        border: none;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--global-text-color-light);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .tab-button:hover {
+        color: var(--global-theme-color);
+      }
+
+      .tab-button.active {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.25s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ----- Content card -------------------------------------------- */
+      .content {
+        background-color: var(--global-card-bg-color);
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+        padding: 2.25rem;
+      }
+
+      .content h2 {
+        font-size: 1.75rem;
+        margin-top: 2.2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .content h2:first-child {
+        margin-top: 0;
+      }
+
+      .content h3 {
+        font-size: 1.28rem;
+        margin-top: 1.9rem;
+        margin-bottom: 0.7rem;
+        color: var(--global-theme-color);
+      }
+
+      .content p {
+        margin-bottom: 1rem;
+      }
+
+      .content ul,
+      .content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .content li {
+        margin-bottom: 0.45rem;
+      }
+
+      .content em {
+        color: var(--global-text-color-light);
+      }
+
+      /* Understated teal underline that thickens on hover. */
+      .content a {
+        background-image: linear-gradient(var(--global-theme-color), var(--global-theme-color));
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 100% 1px;
+        transition: background-size 0.2s ease;
+      }
+
+      .content a:hover {
+        background-size: 100% 2px;
+      }
+
+      /* ----- Tables --------------------------------------------------- */
+      .content table {
+        width: 100%;
+        margin: 1.5rem 0;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+      }
+
+      .content table th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--global-text-color-light);
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 2px solid var(--global-divider-color);
+      }
+
+      .content table td {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--global-divider-color);
+        vertical-align: top;
+      }
+
+      .content table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .content table tbody tr:hover {
+        background-color: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      /* ----- Callout blocks ------------------------------------------- */
+      .alert,
+      .note {
+        margin: 1.75rem 0;
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      .alert {
+        border-left: 3px solid var(--global-danger-block);
+        background-color: var(--global-danger-block-bg);
+        color: var(--global-danger-block-text);
+      }
+
+      .alert strong {
+        color: var(--global-danger-block-title);
+      }
+
+      .note {
+        border-left: 3px solid var(--global-warning-block);
+        background-color: var(--global-warning-block-bg);
+        color: var(--global-warning-block-text);
+      }
+
+      .note strong {
+        color: var(--global-warning-block-title);
+      }
+
+      .caution {
+        color: var(--global-highlight-color);
+      }
+
+      /* ----- Diagrams -------------------------------------------------- */
+      .diagram {
+        margin: 2rem 0;
+        text-align: center;
+      }
+
+      .diagram img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid var(--global-divider-color);
+        background-color: #ffffff;
+      }
+
+      /* ----- Ecological impact report ------------------------------- */
+      .eco {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--global-divider-color);
+      }
+
+      .eco__scope,
+      .eco__sources {
+        color: var(--global-text-color-light);
+        font-size: 0.92rem;
+      }
+
+      .eco-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.9rem;
+        margin: 1.5rem 0 2rem;
+      }
+
+      .content a.eco-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+        background-color: var(--global-surface-color);
+        color: var(--global-text-color);
+        text-decoration: none;
+        border-bottom: 1px solid var(--global-divider-color);
+        transition: border-color 0.15s ease;
+      }
+
+      .content a.eco-card:hover {
+        border-color: var(--global-theme-color);
+      }
+
+      .eco-card__icon {
+        font-size: 1.4rem;
+        color: var(--global-theme-color);
+        line-height: 1;
+      }
+
+      .eco-card__title {
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+
+      .eco-card__tally {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.05rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+
+      .badge--beneficial {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+
+      .badge--adverse {
+        color: var(--global-danger-block-title);
+        background-color: var(--global-danger-block-bg);
+      }
+
+      .badge--mixed {
+        color: var(--global-warning-block-text);
+        background-color: var(--global-warning-block-bg);
+      }
+
+      .badge--neutral {
+        color: var(--global-text-color-light);
+        border-color: var(--global-divider-color);
+      }
+
+      .eco-matrix td:nth-child(3) {
+        white-space: nowrap;
+      }
+
+      details.eco-domain {
+        margin: 1rem 0;
+        padding: 0.4rem 1.1rem 0.6rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+      }
+
+      details.eco-domain summary {
+        cursor: pointer;
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 0.4rem 0;
+        color: var(--global-text-color);
+      }
+
+      details.eco-domain summary span {
+        color: var(--global-theme-color);
+        margin-right: 0.3rem;
+      }
+
+      details.eco-domain[open] summary {
+        margin-bottom: 0.4rem;
+      }
+
+      /* ----- Quantitative projections ---------------------------------- */
+      .proj h4 {
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 1.6rem 0 0.4rem;
+        color: var(--global-theme-color);
+      }
+
+      .proj-table td.ui {
+        font-family: "JetBrains Mono", Menlo, monospace;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .proj-note {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--global-text-color-light);
+      }
+
+      .grade {
+        display: inline-block;
+        min-width: 1.4rem;
+        text-align: center;
+        padding: 0 0.35rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      .grade--A {
+        color: var(--global-text-color-light);
+      }
+
+      .grade--B {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+
+      .grade--C {
+        color: var(--global-warning-block-text);
+        background-color: var(--global-warning-block-bg);
+      }
+
+      /* ----- Ecology tab ------------------------------------------------ */
+      .eco-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .content .eco-jump a {
+        padding: 0.3rem 0.8rem;
+        border: 1px solid var(--global-theme-color);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        border-bottom-width: 1px;
+      }
+
+      .content .eco-jump a:hover {
+        background-color: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+      }
+
+      .eco-compare th[scope="row"] {
+        white-space: nowrap;
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.05rem;
+        vertical-align: top;
+      }
+
+      .eco-compare td {
+        vertical-align: top;
+        width: 45%;
+      }
+
+      .eco-compare__icon {
+        color: var(--global-theme-color);
+      }
+
+      .eco-compare__tally {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.5rem;
+      }
+
+      .eco-compare .ui,
+      .proj-table .ui {
+        font-family: "JetBrains Mono", Menlo, monospace;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .eco__na {
+        color: var(--global-text-color-light);
+      }
+
+      /* ----- Footer ---------------------------------------------------- */
+      footer.site-footer {
+        background-color: var(--global-footer-bg-color);
+        color: var(--global-footer-text-color);
+        font-size: 0.88rem;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      footer.site-footer a {
+        color: var(--global-footer-link-color);
+        text-decoration: underline;
+      }
+
+      footer.site-footer p + p {
+        margin-top: 0.4rem;
+        color: var(--global-footer-text-color);
+        opacity: 0.75;
+      }
+
+      @media (max-width: 600px) {
+        .page-header h1 {
+          font-size: 1.85rem;
+        }
+        .content {
+          padding: 1.4rem;
+        }
+      }
+    
+      .doc { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+      .doc__back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
+      .doc h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 1.2rem; }
+      .doc h2 { font-size: 1.55rem; margin: 2.4rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--global-divider-color); }
+      .doc h3 { font-size: 1.25rem; margin: 1.8rem 0 0.6rem; }
+      .doc h4 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; color: var(--global-theme-color); }
+      .doc p, .doc ul, .doc ol, .doc blockquote, .doc pre { margin-bottom: 1rem; }
+      .doc ul, .doc ol { padding-left: 1.6rem; }
+      .doc li { margin-bottom: 0.35rem; }
+      .doc hr { border: 0; border-top: 1px solid var(--global-divider-color); margin: 2rem 0; }
+      .doc blockquote { border-left: 3px solid var(--global-theme-color); padding: 0.4rem 1rem; color: var(--global-text-color-light); }
+      .doc pre { overflow-x: auto; padding: 1rem; border-radius: 8px; background: var(--global-code-bg-color); }
+      .doc pre code { background: none; padding: 0; }
+      .doc img { max-width: 100%; height: auto; border: 1px solid var(--global-divider-color); border-radius: 8px; background: #fff; margin: 0.5rem 0 1.2rem; }
+      .doc table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; display: block; overflow-x: auto; }
+      .doc th, .doc td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--global-divider-color); text-align: left; vertical-align: top; }
+      .doc th { font-weight: 600; border-bottom-width: 2px; }
+      .doc a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+      .doc__nav { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar__brand" href="https://dmhenke.github.io/davidhenke2.github.io/">David Henke</a>
+      <div class="navbar__links">
+        <a href="https://dmhenke.github.io/davidhenke2.github.io/">about</a>
+        <a href="https://dmhenke.github.io/davidhenke2.github.io/projects/">projects</a>
+        <a href="https://github.com/dmhenke/multifunction-solar-utah">repository</a>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light, dark, or system colour theme"
+          title="Toggle theme"
+        >
+          <span id="theme-icon" aria-hidden="true">&#9788;</span>
+        </button>
+      </div>
+    </nav>
+    <main class="doc">
+      <a class="doc__back" href="../index.html">&larr; Back to the site</a>
+<h1>High-Elevation Over-Water Solar — Precedents, Critiques and Talking Points</h1>
+<p><strong>Date:</strong> 6 December 2026
+<strong>Source material:</strong> project notes <em>"Seasonally Adjustable Floating Photovoltaics for High-Elevation Lakes and Reservoirs"</em> and <em>"High-Elevation Floating Solar Installations: Engineering Challenges of Snow and Ice"</em>. Each factual claim was checked against primary or operator sources, and each design proposal was tested against the Little Dell screening models (<a href="../analysis/little_dell_engineering.R">analysis/little_dell_engineering.R</a>; seasonal results in <a href="../analysis/little_dell_engineering_results.json">analysis/little_dell_engineering_results.json</a>).</p>
+<p><strong>How to read this document.</strong> The notes describe <em>floating</em> systems. This project's design basis is <em>elevated, pile-mounted</em> arrays, where nothing rests on the water. The precedents remain highly relevant: they show what snow, ice, wind and water-level change actually do to over-water solar above 5,000 ft. Some of the notes' proposals transfer directly. Others conflict with the design basis or fail at Little Dell for site-specific reasons, as set out in §5.</p>
+<hr />
+<h2>1. Case studies (verified)</h2>
+<h3>1.1 Lac des Toules, Switzerland — the alpine benchmark</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Verified value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elevation</td>
+<td>1,810 m (5,938 ft) — within 150 ft of Little Dell</td>
+<td>Romande Energie / IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Capacity, layout</td>
+<td>448 kWp; 1,400 frameless bifacial modules on 35 floaters, plus 1 floater for inverters and transformer</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Tilt and row spacing</td>
+<td>37° floating, 32° when aground; 1.95 m row spacing</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Climate</td>
+<td>Up to 2 m of snow in 24 h; ice up to 60 cm (24 in); −25 °C to +25 °C</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Design wind</td>
+<td>42.8 m/s gust (≈96 mph), 50-year return</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Water-level range</td>
+<td>17.4 m; <strong>the array rests aground on a prepared platform from mid-December to May</strong></td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Measured yield</td>
+<td><strong>635 MWh/yr = 1,418 kWh/kWp</strong>, against 1,469 simulated and &gt;1,800 from the 2013 land-based pilot</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Versus lowland PV</td>
+<td>"FPV benefit" +29.1% in the operator's yield breakdown</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+<tr>
+<td>Snow loss</td>
+<td>−3.5% of annual yield</td>
+<td>IEA-PVPS 2024</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What worked</strong>
+- Steep tilt (32–37°) shed snow as forecast even at low irradiance — <em>except around the winter solstice</em>.
+- Bifacial modules plus snow albedo and cold temperatures gave the large "alpine benefit".
+- Four years of operation with no particular ageing process identified.
+- Technical feasibility confirmed. Romande Energie is planning a 13.5 MWp, 20 ha extension.</p>
+<p><strong>What did not</strong>
+- <strong>Snowdrift overload:</strong> wind-blown snow builds up in preferred areas, and photographs from February 2021 show modules tilting under the load. Press reporting of the operator's account adds deformation, buckling and torn-out welds.
+- <strong>Ice movement ripped off earthing components.</strong>
+- <strong>The grounding platform was unstable:</strong> internal erosion from rain and snowmelt, with local soil compaction of more than 80 cm.
+- <strong>The anchoring system</strong> needs a large area around the plant and is unsuitable for larger water-level variations.
+- <strong>Winter access</strong> to the inverters and transformer depends on natural hazards (ice, avalanches).
+- <strong>String layout:</strong> strings span two platforms, which complicates maintenance on the water.
+- <strong>Yield fell below projection:</strong> 1,418 kWh/kWp measured against &gt;1,800 from the pilot (−21%), mainly from near and far shading and from lower albedo once floating.
+- <strong>For the extension,</strong> the operator is developing <em>horizontal single-axis tracking "for wind safety"</em>.</p>
+<h3>1.2 Walden, Colorado — the highest, and the smallest</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Verified value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elevation</td>
+<td>≈2,500 m (≈8,100 ft)</td>
+<td>Glint Solar 2024; CBS</td>
+</tr>
+<tr>
+<td>Capacity, layout</td>
+<td>74–75 kW; 208 × 355 W modules on Ciel &amp; Terre Classic Hydrelio floats; 1,320 m², 52% of a water-treatment settling pond</td>
+<td>Glint Solar 2024</td>
+</tr>
+<tr>
+<td>Commissioned / cost</td>
+<td>October 2018; ≈$400,000, half from a government grant</td>
+<td>Glint Solar 2024</td>
+</tr>
+<tr>
+<td>Climate</td>
+<td>≈160 cm of snow a year; lows to about −44 °C; just over 40 frost-free days a year</td>
+<td>Glint Solar 2024</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What worked</strong>
+- Wind clears light snow.
+- Colorado sun melts snow quickly after storms.
+- Very little wind in the coldest periods kept ice-driven movement small.
+- No float punctures so far, even with floats partly embedded in ice.
+- Covers 100% of the plant's load at summer peak.
+- Inspired Signal Hill.</p>
+<p><strong>What did not</strong>
+- <strong>Mooring lines froze into the ice in the first winter</strong> and stressed the floaters. The fix was to float the mooring lines on floats.
+- <strong>An unplanned winter water-level change</strong> stressed the mooring.
+- <strong>2 ft of snow fell in 24 hours</strong> in the first year.
+- <strong>Steeper tilt was considered but rejected:</strong> retrofitting was too expensive, and wider row spacing did not fit the small pond.
+- <strong>The plant relies on the grid for about three winter months.</strong>
+- <strong>The operator's main worry is ice, not snow:</strong> in particular, long-term ice damage to the HDPE floats.</p>
+<h3>1.3 Signal Hill, Park City, Utah — the local precedent</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Verified value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elevation</td>
+<td>≈7,000 ft, a windswept hilltop holding pond</td>
+<td>Solar Power World 2025</td>
+</tr>
+<tr>
+<td>Capacity, layout</td>
+<td>587.5 kWp; 1,078 JA Solar 545 W modules; Ciel &amp; Terre Hydrelio floats; about 1 acre of water</td>
+<td>Solar Power World 2025</td>
+</tr>
+<tr>
+<td>Electrical</td>
+<td>Three inverters, <strong>all power electronics on land</strong></td>
+<td>Solar Power World 2025</td>
+</tr>
+<tr>
+<td>Anchoring</td>
+<td>Mooring to <strong>onshore ballast anchors</strong>, because the lined pond bed could not be penetrated; slack lines allow for full drainage (≈10 ft of level change) every few years</td>
+<td>Solar Power World 2025</td>
+</tr>
+<tr>
+<td>Output / economics</td>
+<td>≈871,000 kWh/yr; offsets ≈92% of the plant's grid energy; $400,000 Rocky Mountain Power Blue Sky grant; 10-year payback</td>
+<td>Ameresco; Solar Power World 2025</td>
+</tr>
+<tr>
+<td>Commissioned</td>
+<td>September 2024</td>
+<td>Ameresco</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What worked</strong>
+- Smooth permitting with little community pushback.
+- Onshore assembly in sections.
+- Onshore electronics make winter maintenance safer.
+- Low expected O&amp;M.</p>
+<p><strong>Still unknown</strong>
+- First-winter and later snow, ice and yield data have not been published. The project "almost died" three times for economic reasons before the grant.</p>
+<h3>1.4 HG14, Shandong, China — the pile-mounted precedent</h3>
+<p>A 1 GW open-sea array on 11,736 fixed steel piles in 1–4 m of water, completed December 2025. Its four-pile truss platforms are designed for waves, tides, strong winds and <em>occasional sea ice</em>. It is the precedent for Little Dell's elevated design, and it confirms the shallow-water limit (§1.3 of <a href="06-little-dell-engineering-tilt-wind-ice.html">06-little-dell-engineering-tilt-wind-ice</a>).</p>
+<hr />
+<h2>2. Corrections to the notes</h2>
+<table>
+<thead>
+<tr>
+<th>Claim in the notes</th>
+<th>What the sources say</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lac des Toules extreme temperature −30 °C</td>
+<td>−25 °C to +25 °C</td>
+<td>Corrected</td>
+</tr>
+<tr>
+<td>Lac des Toules wind up to 120 km/h (75 mph)</td>
+<td>Design gust 42.8 m/s ≈ 154 km/h (96 mph), 50-year return</td>
+<td>Corrected — design wind is higher</td>
+</tr>
+<tr>
+<td>Lac des Toules: 36 floating units</td>
+<td>35 PV floaters + 1 inverter/transformer floater</td>
+<td>Consistent</td>
+</tr>
+<tr>
+<td>≈29% more electricity than lowland references</td>
+<td>+29.1% "FPV benefit" in the operator's yield breakdown</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>15 panels failed under snowdrift loading in winter 2021–22; 2–4% loss</td>
+<td>Operator slides show modules tilting under snow overload in February 2021; press reports deformation, buckling and torn welds</td>
+<td><strong>Panel count and % loss not independently verified</strong> — cite the Swiss Federal Office of Energy final report directly before using them</td>
+</tr>
+<tr>
+<td>Lac des Toules rests on the lakebed in winter</td>
+<td>Aground mid-December to May on a prepared platform — which itself eroded and compacted</td>
+<td>Confirmed, with a further lesson</td>
+</tr>
+<tr>
+<td>Walden elevation 8,054 ft</td>
+<td>≈8,100 ft (≈2,500 m)</td>
+<td>Consistent</td>
+</tr>
+<tr>
+<td>Walden panels snow-covered 4–5 months a year (2020 study)</td>
+<td>The operator describes wind clearing light snow and grid reliance for ~3 winter months; the 4–5-month figure was not found in sources reviewed</td>
+<td><strong>Unverified</strong> — check the 2020 <em>Sustainability</em> paper directly</td>
+</tr>
+<tr>
+<td>Walden: "relatively low maintenance" (2025)</td>
+<td>Consistent with operator interviews (2024)</td>
+<td>Plausible</td>
+</tr>
+<tr>
+<td>Signal Hill "Hydrelio aiR Optim"</td>
+<td>Sources say Ciel &amp; Terre Hydrelio; model variant not confirmed</td>
+<td>Unverified detail</td>
+</tr>
+<tr>
+<td>Signal Hill elevation "mountain location"</td>
+<td>≈7,000 ft</td>
+<td>Added</td>
+</tr>
+<tr>
+<td>Wind force on a vertical 2 m² panel at 100 mph ≈ 660 lb</td>
+<td>Correct at sea-level density with Cd 1.2. At 5,790 ft air density is ≈0.81×, so ≈535 lb, but code gust and over-water exposure factors raise design values again</td>
+<td>Use ASCE 7, not the sea-level table</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. What works and what doesn't — cross-case synthesis</h2>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Works</th>
+<th>Fails or remains uncertain</th>
+<th>Little Dell response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Snow on modules</strong></td>
+<td>Tilt ≥ 30–37° sheds snow; wind clears light snow; sunny climate melts it fast</td>
+<td>Shedding fails near the winter solstice; snowdrift overloads preferred areas</td>
+<td>Design racks for <em>drift</em> loads, not just uniform snow. Snow is worth ≈4% of annual energy at 12° (model) and 3.5% measured at Lac des Toules — do not over-engineer for it</td>
+</tr>
+<tr>
+<td><strong>Ice</strong></td>
+<td>Little wind in deep cold limits movement</td>
+<td>Mooring frozen into ice (Walden); earthing ripped off by ice movement (Lac des Toules); operator's biggest worry</td>
+<td>No moorings at all (fixed piles). Pile-guided buoy collars ride with the ice. Cabling and earthing kept above the ice zone and fixed to the rigid structure</td>
+</tr>
+<tr>
+<td><strong>Water-level change</strong></td>
+<td>Slack mooring to shore anchors (Signal Hill)</td>
+<td>Unplanned winter level change stressed moorings (Walden); anchoring unsuited to large ranges (Lac des Toules)</td>
+<td>The array does not move with the stage. Collars track the ice. Obtain SLCDPU's winter rule curve before design</td>
+</tr>
+<tr>
+<td><strong>Seasonal grounding</strong></td>
+<td>Avoids winter ice entirely (Lac des Toules)</td>
+<td>The grounding platform eroded and compacted</td>
+<td>Not applicable to an elevated array, which never needs to ground</td>
+</tr>
+<tr>
+<td><strong>Electronics and access</strong></td>
+<td>Onshore inverters (Signal Hill)</td>
+<td>Winter access hazardous (Lac des Toules); strings across platforms complicate maintenance</td>
+<td>All electronics onshore; strings kept within one platform; designed to need <strong>no winter intervention</strong></td>
+</tr>
+<tr>
+<td><strong>Tilt decisions</strong></td>
+<td>Steep tilt at Lac des Toules worked for snow</td>
+<td>Walden could not retrofit steeper tilt — too costly, and no room for spacing</td>
+<td>Decide tilt and spacing at design stage, testing alternatives in the Zone A pilot</td>
+</tr>
+<tr>
+<td><strong>Yield</strong></td>
+<td>+29% over lowland PV at altitude</td>
+<td>Measured 21% below pilot-based projection</td>
+<td>Apply a realistic specific yield (§6)</td>
+</tr>
+<tr>
+<td><strong>Wind</strong></td>
+<td>Lac des Toules designed for a 96 mph gust</td>
+<td>Its extension is moving to horizontal tracking "for wind safety"</td>
+<td>Low tilt or east–west pairs; single-module-high vertical rows; wind-tunnel testing</td>
+</tr>
+<tr>
+<td><strong>Economics</strong></td>
+<td>Grants made both US projects viable (Walden, Signal Hill)</td>
+<td>Signal Hill "almost died" three times on economics</td>
+<td>Budget for grants; put the research value up front</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Talking points</h2>
+<p><strong>For SLCDPU, regulators and the public</strong></p>
+<ol>
+<li><strong>This has been done at this altitude.</strong> Lac des Toules (5,938 ft, Swiss Alps) has run for four years through 2 m snowfalls and 24 in of ice, with no ageing problems identified. Walden, Colorado (8,100 ft) has run since 2018. Park City's Signal Hill (7,000 ft) began in 2024.</li>
+<li><strong>Altitude helps production.</strong> The Swiss operator attributes a 29% yield advantage over lowland solar to altitude, snow albedo and cold.</li>
+<li><strong>Snow is a smaller problem than people expect.</strong> It costs about 3.5% of annual output at Lac des Toules, and about 4% at Little Dell on our model.</li>
+<li><strong>Ice and moving water are the real problems, and we designed for them.</strong> Every documented failure at these sites involved moorings, anchoring, earthing or platform movement. Little Dell has no moorings and no floats under the modules; the array stands on fixed piles, and buoy collars ride with the ice.</li>
+<li><strong>We learned from Walden's mistakes.</strong> Its mooring froze into the ice and a winter water-level change stressed it. Our structure does not depend on the water level, and the winter operating rule is the first data request.</li>
+<li><strong>Nothing touches the drinking water except the piles.</strong> Electronics stay onshore, as at Signal Hill.</li>
+<li><strong>We are honest about yield.</strong> Lac des Toules produced 21% less than its pilot predicted. Our projections now use a realistic specific yield, and the demonstration exists to measure it.</li>
+<li><strong>Utah has already done the hard part once.</strong> Signal Hill was permitted smoothly with little community pushback. It was funded by a $400,000 Rocky Mountain Power Blue Sky grant and has a 10-year payback.</li>
+</ol>
+<p><strong>Anticipating pushback</strong></p>
+<table>
+<thead>
+<tr>
+<th>Objection</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Ice will destroy it."</td>
+<td>Ice damaged <em>moorings and earthing</em> on floating systems. Little Dell has no moorings; collars isolate the piles; design ice is 20 in (≈1-in-100).</td>
+</tr>
+<tr>
+<td>"Snow will bury the panels."</td>
+<td>Snow costs about 4% of annual energy here; the precedents shed snow at 30°+ tilt or with wind; racks are designed for drifts.</td>
+</tr>
+<tr>
+<td>"Why not just copy Lac des Toules?"</td>
+<td>It works by resting on the drained lakebed for five months a year. Little Dell is a culinary reservoir, not a hydropower reservoir drawn down to the bed, and its grounding platform still failed.</td>
+</tr>
+<tr>
+<td>"Floating is cheaper."</td>
+<td>It is, but floats cover the water and cut oxygen, and their moorings are the documented failure point in ice. The elevated design trades capital cost for those risks.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Critique of the "seasonally adjustable, insulated floating" concept</h2>
+<p>The notes propose an integrated alpine system: continuous insulated flotation, bifacial panels on shared rotating shafts with summer, winter-snow and extreme-wind positions, supplemental panel heating, snow-discharge channels, perimeter aeration and automated control. Several of its principles are sound and are adopted below. Others do not survive contact with Little Dell.</p>
+<h3>5.1 Seasonal tilt adjustment — gains per panel, loses per acre</h3>
+<p>Little Dell model results (300 Monte Carlo draws; median [95% UI]):</p>
+<table>
+<thead>
+<tr>
+<th>Schedule</th>
+<th>Energy per panel vs fixed 39°</th>
+<th><strong>Energy per acre vs fixed 12°</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed 12° (current baseline)</td>
+<td>0.92 [0.90, 0.94]</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>Fixed 39° (annual optimum)</td>
+<td>1.00</td>
+<td>0.70 [0.69, 0.72]</td>
+</tr>
+<tr>
+<td>Two-position: 15° Apr–Sep / 60° Oct–Mar</td>
+<td>1.07 [1.06, 1.09]</td>
+<td>0.67 [0.65, 0.69]</td>
+</tr>
+<tr>
+<td>Notes' three-position: 20° / 40° / 65°</td>
+<td><strong>1.07 [1.06, 1.09]</strong></td>
+<td><strong>0.67 [0.65, 0.68]</strong></td>
+</tr>
+<tr>
+<td>Notes' snow mode: 20° / 40° / 90°</td>
+<td>1.06 [1.04, 1.07]</td>
+<td>0.71 [0.69, 0.73]</td>
+</tr>
+<tr>
+<td>Monthly optimum (upper bound)</td>
+<td>1.09 [1.07, 1.10]</td>
+<td>0.67 [0.66, 0.69]</td>
+</tr>
+<tr>
+<td><em>East–west dual tilt 10°, fixed (from <code>docs/06</code>)</em></td>
+<td>0.84</td>
+<td><strong>1.21</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Per panel, the notes are right.</strong> Seasonal adjustment captures most of the theoretical gain: +7% over the best fixed tilt and +17% over 12°.</li>
+<li><strong>Per acre, it loses about a third.</strong> Rows must be spaced so the steepest winter position does not shade the next row. At Little Dell, shallow water rather than panel count is the binding constraint, so adjustable tilt is the wrong trade there. It makes sense where area is cheap and panels are the cost, which is not the case over water.</li>
+<li><strong>Winter is a small share of the year.</strong> December–February supplies only ≈11% [9, 12] of annual energy at 12°, and snow costs ≈4% [2, 7]. The whole winter problem the concept targets is worth single-digit percent of annual output, which matches the 3.5% measured at Lac des Toules.</li>
+</ul>
+<h3>5.2 Vertical "winter snow mode" collides with wind</h3>
+<p>Winter storms bring snow <em>and</em> wind together. The notes' snow position (80–90°) is also the maximum-sail position: 2.6× the force of 12° per metre of row (see <code>docs/06</code>). The notes rightly add an extreme-wind mode, but the two modes are triggered by the same storm. The controller would have to choose between shedding snow and surviving wind at the moment both matter. Lac des Toules' operator is developing <em>horizontal</em> tracking for its extension "for wind safety", which points the other way. <strong>Passive safety must not depend on the mechanism</strong>, which the notes themselves say.</p>
+<h3>5.3 Continuous insulated flotation — conflicts with the design basis and concentrates ice load</h3>
+<ul>
+<li><strong>Contrary to the design basis.</strong> It rests on the water and covers it completely. That eliminates reaeration under the array — the very effect the elevated design was chosen to avoid (oxygen deficit ≈0.4 vs ≈1.2 mg/L for a floating array, from the ecological model). It also puts large areas of foam and HDPE in contact with a culinary source.</li>
+<li><strong>Unproven heat benefit.</strong> Delaying ice beneath the platform has not been demonstrated; the notes say so themselves.</li>
+<li><strong>Ice load scales with width.</strong> A continuous platform presents a long, wide edge to the ice sheet. Thermal ice thrust on wide structures is typically designed at roughly 5–10 kip per linear foot (≈73–146 kN/m; USACE practice for dams), so a 100 m platform edge could see on the order of 7–15 MN. The pile-and-collar design limits the ice to ≈0.1 MN per pile.</li>
+<li><strong>Precedent.</strong> Ice movement already ripped components off Lac des Toules.</li>
+</ul>
+<h3>5.4 Heated panels — test, don't assume</h3>
+<p>At most, heating recovers the ≈4% of annual energy lost to snow. Its net value depends on heating energy and timing, and on the niche the notes identify correctly: freezing rain and ice adhesion, which vertical or steep panels do not solve. That makes it a pilot measurement, not a design feature: net kWh recovered minus kWh used.</p>
+<h3>5.5 Mechanisms over a culinary source</h3>
+<p>Actuators and torque tubes bring lubricants, freezing joints and winter maintenance on the water. Lac des Toules shows winter access is hazardous. Any adjustable mechanism at Little Dell must be electric (no hydraulics), sealed, lockable in a passive safe position, and reachable from the rack walkways rather than from boats.</p>
+<h3>5.6 What to adopt from the notes</h3>
+<ul>
+<li><strong>Passive structural safety independent of motors, sensors or heaters</strong> — already the principle behind the collars and fixed scaffold.</li>
+<li><strong>Mechanical locking independent of actuators.</strong></li>
+<li><strong>Perimeter aeration as a backup</strong>, not the primary ice defence — already the bubbler backup.</li>
+<li><strong>Monitoring:</strong> snow load, ice thickness, water temperature, dissolved oxygen, structural strain, heating energy — already in, or added to, the monitoring plan.</li>
+<li><strong>Questions for operators</strong> (§7).</li>
+<li><strong>Structured pilot comparison with two winters of monitoring</strong> — adapted in §8.</li>
+</ul>
+<hr />
+<h2>6. Yield reality check</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Specific yield</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lac des Toules, pilot-based projection</td>
+<td>&gt;1,800 kWh/kWp</td>
+</tr>
+<tr>
+<td>Lac des Toules, simulation</td>
+<td>1,469 kWh/kWp</td>
+</tr>
+<tr>
+<td><strong>Lac des Toules, measured</strong></td>
+<td><strong>1,418 kWh/kWp</strong></td>
+</tr>
+<tr>
+<td>Little Dell, irradiance model at 12°, performance ratio 0.78–0.86</td>
+<td><strong>≈1,500 [1,400, 1,620] kWh/kWp</strong></td>
+</tr>
+<tr>
+<td>Little Dell, value used in site plans and ecological projections</td>
+<td>1,650 kWh/kWp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The site plans' 1,650 kWh/kWp is probably about 10% optimistic.</strong> A realistic planning value is ≈1,500 kWh/kWp at 12°. The energy figures elsewhere in this project (for example ≈8,200 MWh/yr for Zone A and ≈41,200 MWh/yr at full build-out) should be read as upper-end until they are revised. Water, ecology and area figures are unaffected.</p>
+<hr />
+<h2>7. Questions for existing operators</h2>
+<p>From the notes, retained:</p>
+<ol>
+<li>Does ice form beneath the floats, or mainly between and around them?</li>
+<li>Has horizontal ice expansion caused structural damage?</li>
+<li>How much annual production is lost to snow?</li>
+<li>Have electrically heated modules been evaluated?</li>
+<li>Have winter water temperatures beneath the arrays been measured?</li>
+<li>Could continuous insulated flotation reduce ice formation and structural risk?</li>
+<li>What extra construction and maintenance costs come from winter conditions?</li>
+<li>How do the structures cope with water-level changes while surrounded by ice?</li>
+<li>Has localized aeration or another active ice-prevention method been considered?</li>
+<li>Are maintenance and winter production records available for research?</li>
+</ol>
+<p>Added for Little Dell:</p>
+<ol start="11">
+<li><em>(Lac des Toules)</em> How many modules failed under snowdrift, in which locations, and what design changes followed?</li>
+<li><em>(Lac des Toules)</em> What did ice movement do to cabling and earthing, and how were they rerouted?</li>
+<li><em>(Walden)</em> How large was the unplanned winter water-level change, and what loads did it produce?</li>
+<li><em>(Signal Hill)</em> What snow cover, ice thickness and production were recorded in the 2024–25 and 2025–26 winters?</li>
+<li><em>(All)</em> Has dissolved oxygen been measured under the arrays in winter, under ice?</li>
+<li><em>(All)</em> What is the measured specific yield (kWh/kWp) by month?</li>
+</ol>
+<hr />
+<h2>8. Adapted pilot design for Little Dell Zone A</h2>
+<p>The notes' four-group comparison is retained, but rebuilt on the elevated design and Little Dell's binding constraint (energy per acre):</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Structure</th>
+<th>Module layout</th>
+<th>Active heating</th>
+<th>Primary question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — Baseline</td>
+<td>Fixed scaffold + buoy collars</td>
+<td>East–west dual tilt 10°</td>
+<td>No</td>
+<td>Per-acre yield, snow loss, ice loads</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Fixed scaffold + buoy collars</td>
+<td>Vertical bifacial, landscape, single-module-high</td>
+<td>No</td>
+<td>Snow-free winter yield, wind load, ecology</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Fixed scaffold + buoy collars</td>
+<td>Two-position manual adjustment (15° / 60°) on one platform</td>
+<td>No</td>
+<td>Real seasonal gain vs per-acre loss, mechanism reliability</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Fixed scaffold + buoy collars</td>
+<td>As A, with heating on a sub-array</td>
+<td>Yes</td>
+<td>Net energy of heating; freezing-rain performance</td>
+</tr>
+</tbody>
+</table>
+<p>Monitor for at least two winters. Measure gross and net production, specific yield by month, snow cover and drift, ice thickness and loads (strain-gauged piles and collars), dissolved oxygen and water temperature under each group, and maintenance hours.</p>
+<hr />
+<h2>Sources</h2>
+<ul>
+<li><a href="https://iea-pvps.org/wp-content/uploads/2024/10/08_A.-Kaufmann_High-Altitude-FPV-Power-Plants.pdf">Kaufmann, A. (2024). Floating PV in alpine environment — return of experience after 4 years. IEA-PVPS</a></li>
+<li><a href="https://www.pv-magazine.com/2019/11/18/floating-in-the-alps/">Floating in the Alps, pv magazine (2019)</a></li>
+<li><a href="https://www.romande-energie.ch/images/files/communiques_archives/230427_communique_en.pdf">Romande Energie press release (2023)</a></li>
+<li><a href="https://www.autonocion.com/us/floating-solar-park-lands-gravel-pad-sank/">Floating solar park lands on gravel pad (Lac des Toules aground), Autonoción</a></li>
+<li><a href="https://www.aramis.admin.ch/Default?DocumentID=70270&amp;Load=true">Swiss Federal Office of Energy — Lac des Toules final report (Aramis)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lac_des_Toules">Lac des Toules, Wikipedia</a></li>
+<li><a href="https://www.glintsolar.com/blog/what-i-learned-at-the-worlds-highest-floating-solar-installation">What I learned at the world's highest floating solar installation, Glint Solar (2024)</a></li>
+<li><a href="https://www.cbsnews.com/colorado/news/walden-solar-power-floating-panels">Walden harnesses the power of the sun with floating solar panels, CBS Colorado</a></li>
+<li><a href="https://gridalternatives.org/regions/colorado/news/unveiling-colorado’s-first-floating-solar-array">Unveiling Colorado's first floating solar array, GRID Alternatives</a></li>
+<li><a href="https://www.solarpowerworldonline.com/2025/01/floating-solar-project-overlooks-skiing-capital-of-utah/">Floating solar project overlooks skiing capital of Utah, Solar Power World (2025)</a></li>
+<li><a href="https://www.ameresco.com/portfolio-item/mountain-regional-water-special-service-district-ut">Mountain Regional Water Special Service District, Ameresco</a></li>
+<li><a href="https://energytech.com/distributed-energy/article/55235234/floating-solar-array-expected-to-offset-90-of-utah-water-treatment-plant-power-consumption">Floating solar array expected to offset 90% of Utah water treatment plant power, EnergyTech</a></li>
+<li><a href="https://www.pv-magazine.com/2025/12/29/china-commissions-worlds-largest-1-gw-open-sea-offshore-solar-project/">China commissions world's largest 1 GW open-sea offshore solar project, pv magazine</a></li>
+<li><a href="https://doi.org/10.3390/su12198154">The land sparing, water surface use efficiency, and water surface transformation of FPV installations, <em>Sustainability</em> (2020)</a></li>
+<li><a href="https://www.usbr.gov/power/NHRE/FPV_Considerations_Report_11-2021.pdf">U.S. Bureau of Reclamation — Floating PV considerations report (2021)</a></li>
+<li><a href="https://www.dnv.com/energy/standards-guidelines/dnv-rp-0584-design-development-and-operation-of-floating-solar-photovoltaic-systems/">DNV-RP-0584: Design, development and operation of floating solar PV systems</a></li>
+<li><a href="https://www.energy.gov/cmei/femp/solar-photovoltaic-hardening-resilience-winter-weather">U.S. DOE — Solar PV hardening for resilience: winter weather</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0038092X18306789">Experimental investigation of snow removal from PV panels by electrical heating, <em>Solar Energy</em> (2018)</a></li>
+<li><a href="https://www.damtoolbox.org/images/8/8a/Ice_Engeering_USACE_Document.pdf">USACE EM 1110-2-1612, Ice Engineering</a></li>
+</ul>
+      <p class="doc__nav"><strong>Other documents:</strong> <a href="00-overview.html">Strategy overview</a> · <a href="00-strategy-playbook.html">Strategy playbook</a> · <a href="01-little-dell-summary.html">Little Dell — summary</a> · <a href="01-little-dell-full.html">Little Dell — pre-feasibility site plan</a> · <a href="02-great-salt-lake-summary.html">Great Salt Lake — summary</a> · <a href="02-great-salt-lake-full.html">Great Salt Lake — pre-feasibility site plan</a> · <a href="03-little-dell-ecological-impact.html">Little Dell — ecological impact report</a> · <a href="04-great-salt-lake-ecological-impact.html">Great Salt Lake — ecological impact report</a> · <a href="05-quantitative-ecological-projections.html">Quantitative ecological projections</a> · <a href="06-little-dell-engineering-tilt-wind-ice.html">Little Dell — engineering: tilt, wind and ice</a><br />
+      <a href="07-high-elevation-precedents-and-talking-points.md">View markdown source</a></p>
+    </main>
+    <footer class="site-footer">
+      <p>Class 5 pre-feasibility documentation · Multifunction Solar on Utah's Public Waters and Working Lands</p>
+    </footer>
+    <script>
+      // ----- Theme toggle: system -> light -> dark, matching al-folio ---
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById("theme-toggle");
+        var icon = document.getElementById("theme-icon");
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var ICONS = { system: "◑", light: "☀", dark: "☽" };
+
+        function read() {
+          try {
+            return localStorage.getItem("theme-setting") || "system";
+          } catch (e) {
+            return "system";
+          }
+        }
+
+        function apply(setting) {
+          var resolved = setting === "system" ? (media.matches ? "dark" : "light") : setting;
+          root.setAttribute("data-theme", resolved);
+          root.setAttribute("data-theme-setting", setting);
+          icon.textContent = ICONS[setting];
+          toggle.title = "Theme: " + setting;
+        }
+
+        apply(read());
+
+        toggle.addEventListener("click", function () {
+          var order = ["system", "light", "dark"];
+          var next = order[(order.indexOf(read()) + 1) % order.length];
+          try {
+            localStorage.setItem("theme-setting", next);
+          } catch (e) {
+            /* storage unavailable — theme still applies for this page view */
+          }
+          apply(next);
+        });
+
+        media.addEventListener("change", function () {
+          if (read() === "system") apply("system");
+        });
+      })();
+    </script>
+  </body>
+</html>

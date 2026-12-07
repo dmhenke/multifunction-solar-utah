@@ -27,7 +27,7 @@ All geometry is **schematic**. Contours, shorelines, bathymetry and infrastructu
 
 ```
 multifunction-solar-utah/
-├── index.html                          Tabbed site (Overview / Little Dell / Great Salt Lake / Ecological Impact)
+├── index.html                          Tabbed site (Overview / Little Dell / Great Salt Lake / Ecological Impact / Precedents)
 ├── .nojekyll                           Serve files as-is on GitHub Pages
 ├── README.md
 ├── assets/
@@ -47,13 +47,14 @@ multifunction-solar-utah/
 │   ├── 03-little-dell-ecological-impact.md
 │   ├── 04-great-salt-lake-ecological-impact.md
 │   ├── 05-quantitative-ecological-projections.md
-│   └── 06-little-dell-engineering-tilt-wind-ice.md
+│   ├── 06-little-dell-engineering-tilt-wind-ice.md
+│   └── 07-high-elevation-precedents-and-talking-points.md
 ├── analysis/
 │   ├── ecological_projections.R            Ecological Monte Carlo model, base R (reference)
 │   ├── ecological_projections.py           numpy port used to generate the published results
 │   ├── ecological_projections_results.csv
 │   ├── little_dell_engineering.R           Tilt, wind and ice screening, base R (reference)
-│   ├── little_dell_tilt.py · little_dell_ice.py · little_dell_wind.py   numpy ports used for results
+│   ├── little_dell_tilt.py · little_dell_ice.py · little_dell_wind.py · little_dell_seasonal_tilt.py   numpy ports
 │   └── little_dell_engineering_results.json
 └── tools/
     └── render_docs.py                  Rebuilds docs/*.html from the markdown
@@ -125,6 +126,10 @@ Evaporation suppression is set at ≈40% for an elevated, open-sided canopy — 
 - **Wind:** ≈20 psf design pressure over water (105 mph, Exposure D, 5,790 ft). A 39° tilt or tall vertical rows carry 2.4–2.6× the 12° load. Mitigations: low tilt, east–west pairs, single-module-high vertical rows, porous perimeter fences, edge deflectors.
 - **Ice:** typical winter maximum ≈9 in; ≥ 12 in in 1 winter in 4; ≈20 in at 1-in-100 → design 12 in operating, 20 in structural.
 - **Structure:** long-span truss platforms on fewer piles, each fitted with a **pile-guided buoy collar** — a downward-breaking cone that rides with the ice (no ice-jacking) and roughly halves the lateral ice load. Bubblers serve as backup. A floating, buoy-supported scaffold was rejected.
+
+### High-elevation precedents
+
+Lac des Toules (5,938 ft, Switzerland), Walden (8,100 ft, Colorado), Signal Hill (7,000 ft, Utah) and the pile-mounted HG14 array (China) show what actually goes wrong over cold water. The failures involved moorings frozen into the ice, unplanned winter level changes, earthing ripped off by ice movement, and snowdrift overload — not snow cover as such, which cost ≈3.5% of annual yield at Lac des Toules. Seasonally adjustable tilt gains ≈7% per panel but loses about a third of the energy per acre at Little Dell. Precedents also under-delivered on yield: the site plans' 1,650 kWh/kWp is probably ≈10% optimistic, and ≈1,500 is a realistic planning value. See `docs/07-high-elevation-precedents-and-talking-points.md`.
 
 ### The strongest thesis in the portfolio
 

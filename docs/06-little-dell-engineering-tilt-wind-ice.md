@@ -45,6 +45,10 @@ The per-module optimum (≈39°) is the wrong target here, for two reasons. Usab
 
 ---
 
+### 1.4 Seasonal adjustment and realistic yield
+
+Seasonally adjustable tilt (the three-position 20° / 40° / 65° schedule) gives 1.07× the per-module energy of the best fixed tilt, but only 0.67× the per-acre energy of the fixed 12° layout, because rows must be spaced for the steepest position. December–February supplies only ≈11% of annual energy at 12°, and snow costs ≈4% (Lac des Toules measured 3.5%). The model's specific yield at 12° is ≈1,500 [1,400, 1,620] kWh/kWp, below the 1,650 used in the site plans. Details: `docs/07-high-elevation-precedents-and-talking-points.md`.
+
 ## 2. Wind and the sail effect
 
 **Design basis.** Basic wind speed 105 mph (Salt Lake City, Risk Category II, ASCE 7-22). Exposure D over open water. Ground-elevation factor Ke ≈ 0.81 at 5,790 ft. Velocity pressure ≈ **20 psf (0.96 kPa)** at 15 ft. Canyon channelling along Dell Creek and Parleys Canyon east winds may raise local design pressures; this needs on-site anemometry and a site-specific topographic and wind study.

@@ -731,6 +731,9 @@
         <button class="tab-button" data-tab="ecology" role="tab" aria-selected="false" aria-controls="ecology">
           Ecological Impact
         </button>
+        <button class="tab-button" data-tab="precedents" role="tab" aria-selected="false" aria-controls="precedents">
+          Precedents &amp; Talking Points
+        </button>
       </div>
 
       <div id="overview" class="tab-content active" role="tabpanel">
@@ -901,7 +904,8 @@
             <a href="docs/03-little-dell-ecological-impact.html">Little Dell ecological impact</a> ·
             <a href="docs/04-great-salt-lake-ecological-impact.html">Great Salt Lake ecological impact</a> ·
             <a href="docs/05-quantitative-ecological-projections.html">Quantitative ecological projections</a> ·
-            <a href="docs/06-little-dell-engineering-tilt-wind-ice.html">Little Dell engineering: tilt, wind, ice</a>
+            <a href="docs/06-little-dell-engineering-tilt-wind-ice.html">Little Dell engineering: tilt, wind, ice</a> ·
+            <a href="docs/07-high-elevation-precedents-and-talking-points.html">High-elevation precedents &amp; talking points</a>
           </p>
 
           <div class="note">
@@ -1823,6 +1827,123 @@
         </div>
       </div>
 
+      <div id="precedents" class="tab-content" role="tabpanel">
+        <div class="content">
+          <h2>High-Elevation Precedents, Critiques and Talking Points</h2>
+          <p>
+            What over-water solar above 5,000&nbsp;ft has actually experienced with snow, ice, wind and moving water, and
+            what that means for Little Dell. Facts were checked against operator and primary sources; design proposals from the
+            project notes were tested against the Little Dell models.
+            Full document: <a href="docs/07-high-elevation-precedents-and-talking-points.html">precedents, critiques and talking points</a>.
+          </p>
+
+          <h3>Case studies</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Installation</th><th>Facts</th><th>What worked</th><th>What didn't</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Lac des Toules</strong>, Switzerland — 5,938&nbsp;ft (2019)</td>
+                  <td>448&nbsp;kWp floating, bifacial, 37° tilt; 2&nbsp;m snow in 24&nbsp;h; 24&nbsp;in ice; rests aground mid-December to May</td>
+                  <td>Steep tilt sheds snow; +29% yield over lowland PV; no ageing problems after 4 years; 13.5&nbsp;MWp extension planned</td>
+                  <td>Snowdrift overloaded and tilted modules; ice ripped off earthing; grounding platform eroded; measured 1,418&nbsp;kWh/kWp against &gt;1,800 projected</td></tr>
+                <tr><td><strong>Walden</strong>, Colorado — 8,100&nbsp;ft (2018)</td>
+                  <td>74&nbsp;kW, 208 panels on a treatment settling pond; ≈$400k, half grant-funded</td>
+                  <td>Wind clears light snow; low wind in deep cold limits ice movement; no float punctures</td>
+                  <td>Mooring froze into the ice in the first winter; an unplanned winter level change stressed moorings; steeper tilt too costly to retrofit; on grid power ≈3 winter months</td></tr>
+                <tr><td><strong>Signal Hill</strong>, Park City, Utah — 7,000&nbsp;ft (2024)</td>
+                  <td>587.5&nbsp;kWp, 1,078 modules, ≈1&nbsp;acre; onshore electronics and ballast anchors; ≈871&nbsp;MWh/yr</td>
+                  <td>Smooth permitting; onshore assembly; $400k Blue Sky grant gives a 10-year payback</td>
+                  <td>No winter performance data published yet; nearly cancelled three times for economic reasons</td></tr>
+                <tr><td><strong>HG14</strong>, Shandong, China (2025)</td>
+                  <td>1&nbsp;GW on 11,736 fixed piles in 1–4&nbsp;m of water; four-pile truss platforms</td>
+                  <td>The pile-mounted precedent; designed for waves, wind and occasional sea ice</td>
+                  <td>Confirms the shallow-water limit that constrains Little Dell</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>What the precedents mean for Little Dell</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Theme</th><th>Lesson</th><th>Little Dell response</th></tr></thead>
+              <tbody>
+                <tr><td>Ice</td><td>Every documented failure involved moorings, anchoring, earthing or platform movement</td><td>No moorings; fixed piles; pile-guided buoy collars; cabling and earthing above the ice zone</td></tr>
+                <tr><td>Water level</td><td>An unplanned winter level change stressed Walden's moorings</td><td>The array doesn't move with the stage; SLCDPU's winter rule curve is the first data request</td></tr>
+                <tr><td>Snow</td><td>Costs ≈3.5% of annual yield at Lac des Toules; drift, not uniform snow, broke things</td><td>≈4% at 12° on our model; racks designed for drift loads</td></tr>
+                <tr><td>Access</td><td>Winter access is hazardous at Lac des Toules</td><td>Onshore electronics; strings within one platform; no winter intervention needed</td></tr>
+                <tr><td>Tilt</td><td>Walden couldn't afford to retrofit a steeper tilt</td><td>Decide tilt and spacing at design stage; test alternatives in the Zone A pilot</td></tr>
+                <tr><td>Yield</td><td>Lac des Toules measured 21% below its pilot-based projection</td><td>Realistic planning yield ≈1,500 kWh/kWp, not 1,650 (see below)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Critique: seasonally adjustable tilt and insulated flotation</h3>
+          <p>
+            The notes propose an alpine floating system with summer, snow and wind tilt positions, continuous insulated flotation,
+            heated panels and perimeter aeration. Tested against the Little Dell model (median [95% UI]):
+          </p>
+          <div class="table-wrap">
+            <table class="proj-table">
+              <thead><tr><th>Schedule</th><th>Energy per panel vs fixed 39°</th><th>Energy per acre vs fixed 12°</th></tr></thead>
+              <tbody>
+                <tr><td>Fixed 12° (baseline)</td><td class="ui">0.92 [0.90, 0.94]</td><td class="ui">1.00</td></tr>
+                <tr><td>Fixed 39°</td><td class="ui">1.00</td><td class="ui">0.70 [0.69, 0.72]</td></tr>
+                <tr><td>Three-position 20° / 40° / 65° (notes)</td><td class="ui">1.07 [1.06, 1.09]</td><td class="ui">0.67 [0.65, 0.68]</td></tr>
+                <tr><td>Snow mode 20° / 40° / 90° (notes)</td><td class="ui">1.06 [1.04, 1.07]</td><td class="ui">0.71 [0.69, 0.73]</td></tr>
+                <tr><td>East–west dual tilt 10°, fixed</td><td class="ui">0.84</td><td class="ui"><strong>1.21</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Seasonal adjustment gains per panel but loses about a third per acre.</strong> Rows must be spaced for the steepest winter position, and at Little Dell shallow water, not panel count, is the binding constraint.</li>
+            <li><strong>Winter is a small share of the year.</strong> December–February supplies ≈11% of annual energy at 12°, and snow costs ≈4%.</li>
+            <li><strong>The vertical snow mode collides with wind.</strong> Snow and wind arrive in the same storm, and vertical is the maximum-sail position (2.6× the 12° load). Lac des Toules' extension is moving to <em>horizontal</em> tracking for wind safety.</li>
+            <li><strong>Continuous insulated flotation conflicts with the design basis.</strong> It rests on and covers the water, cutting reaeration, and puts large foam/HDPE surfaces in a drinking-water source. Its heat benefit is unproven, and a wide continuous edge concentrates ice thrust: ≈7–15&nbsp;MN on a 100&nbsp;m edge, against ≈0.1&nbsp;MN per collared pile.</li>
+            <li><strong>Adopted from the notes:</strong> passive safety independent of motors and sensors; mechanical locks; aeration as backup; winter monitoring; operator questions; a four-group pilot, rebuilt below on the elevated design.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pilot group (Zone A)</th><th>Layout on fixed scaffold + collars</th><th>Question</th></tr></thead>
+              <tbody>
+                <tr><td>A — baseline</td><td>East–west dual tilt 10°</td><td>Per-acre yield, snow loss, ice loads</td></tr>
+                <tr><td>B</td><td>Vertical bifacial, single-module-high</td><td>Snow-free winter yield, wind load, ecology</td></tr>
+                <tr><td>C</td><td>Two-position manual adjustment (15° / 60°), one platform</td><td>Real seasonal gain vs per-acre loss; mechanism reliability</td></tr>
+                <tr><td>D</td><td>As A, with heated sub-array</td><td>Net energy of heating; freezing-rain performance</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <strong>Yield reality check.</strong> Lac des Toules measured 1,418&nbsp;kWh/kWp, against 1,469 simulated and over 1,800
+            from its land-based pilot. Our irradiance model gives ≈1,500 [1,400, 1,620]&nbsp;kWh/kWp for Little Dell at 12°. The
+            1,650&nbsp;kWh/kWp used in the site plans is therefore probably about 10% optimistic. Read the energy figures elsewhere
+            on this site (for example ≈8,200 and ≈41,200&nbsp;MWh/yr) as upper-end. Water, ecology and area figures are unaffected.
+          </div>
+
+          <h3>Talking points</h3>
+          <ol>
+            <li><strong>It has been done at this altitude:</strong> Lac des Toules (5,938&nbsp;ft) has run four years through 2&nbsp;m snowfalls and 24&nbsp;in of ice; Walden (8,100&nbsp;ft) since 2018; Signal Hill (7,000&nbsp;ft) since 2024.</li>
+            <li><strong>Altitude helps:</strong> the Swiss operator attributes a 29% yield advantage over lowland solar to altitude, albedo and cold.</li>
+            <li><strong>Snow is smaller than people expect:</strong> ≈3.5% of annual output at Lac des Toules; ≈4% at Little Dell.</li>
+            <li><strong>Ice and moving water are the real risks, and the design targets them:</strong> no moorings, no floats under the modules, fixed piles, collars that ride with the ice.</li>
+            <li><strong>We learned from Walden:</strong> its mooring froze in and a winter level change stressed it; our structure doesn't depend on the water level.</li>
+            <li><strong>Only the piles touch the drinking water:</strong> electronics stay onshore, as at Signal Hill.</li>
+            <li><strong>We are honest about yield:</strong> precedents under-delivered against projections; we use a realistic specific yield, and the pilot measures it.</li>
+            <li><strong>Utah has done this once already:</strong> Signal Hill was permitted smoothly, with a $400k Blue Sky grant and a 10-year payback.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Objection</th><th>Response</th></tr></thead>
+              <tbody>
+                <tr><td>"Ice will destroy it."</td><td>Ice damaged moorings and earthing on floating systems. Little Dell has none; collars isolate the piles; structural design ice is 20&nbsp;in (≈1-in-100).</td></tr>
+                <tr><td>"Snow will bury the panels."</td><td>Snow costs ≈4% of annual energy here; precedents shed it at 30°+ tilt or with wind; racks are designed for drifts.</td></tr>
+                <tr><td>"Why not copy Lac des Toules?"</td><td>It works by resting on the drained lakebed for five months. Little Dell is a culinary reservoir, and that grounding platform still failed.</td></tr>
+                <tr><td>"Floating is cheaper."</td><td>It is, but floats cover the water and cut oxygen, and their moorings are the documented failure point in ice.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
     <footer class="site-footer">

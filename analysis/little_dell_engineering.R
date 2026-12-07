@@ -86,6 +86,30 @@ res <- replicate(N, {
 })
 cat("\n== Inclination (median [95% UI]) ==\n"); print(round(t(apply(res, 1, qi)), 3))
 
+## ---- 1b. Seasonally adjustable tilt schedules (critique of the adjustable-tilt proposal) ----
+## Rows must be spaced for the steepest position used, so per-acre energy uses GCR(max tilt).
+SCHED <- list(
+  fixed12  = rep(12, 12), fixed39 = rep(39, 12),
+  two_pos  = c(60, 60, 60, 15, 15, 15, 15, 15, 15, 60, 60, 60),
+  three_pos = c(65, 65, 40, 40, 20, 20, 20, 20, 40, 40, 65, 65),
+  three_pos_vertical_winter = c(90, 90, 40, 40, 20, 20, 20, 20, 40, 40, 90, 90))
+seas <- replicate(300, {
+  kt  <- pmin(pmax(KT_MEAN + rnorm(12, 0, 0.035), 0.3), 0.8)
+  rho <- rep(runif(1, 0.05, 0.08), 12); rho[WINTER] <- runif(1, 0.25, 0.70)
+  L0 <- runif(1, 0.15, 0.45); bslide <- runif(1, 40, 60); bif <- runif(1, 0.65, 0.80)
+  E <- t(sapply(TILTS, function(tt) poa(kt, rho, tt, 0, bif = 0.10 * bif))) * matrix(NDM, 91, 12, byrow = TRUE)
+  raw12 <- sum(E[13, ])
+  sl <- L0 * pmax(0, 1 - TILTS / bslide); loss <- matrix(0, 91, 12); loss[, WINTER] <- sl; loss[, c(11, 3)] <- 0.5 * sl
+  E <- E * (1 - loss)
+  tot <- sapply(SCHED, function(sc) sum(E[cbind(sc + 1, 1:12)]))
+  acre <- tot * sapply(SCHED, function(sc) GCR[max(sc) + 1])
+  c(module_vs_39 = tot / tot["fixed39"], acre_vs_12 = acre / acre["fixed12"],
+    winter_share_12 = sum(E[13, WINTER]) / sum(E[13, ]), snow_loss_12 = 1 - sum(E[13, ]) / raw12,
+    poa_12 = sum(E[13, ]))
+})
+cat("\n== Seasonal tilt schedules (median [95% UI]) ==\n"); print(round(t(apply(seas, 1, qi)), 3))
+cat("Specific yield at 12°, PR 0.78–0.86 (kWh/kWp):", round(qi(seas["poa_12", ] * runif(300, 0.78, 0.86))), "\n")
+
 ## ---------------------------------------------------------------- 2. ICE
 ## Mountain Dell Dam (5,420 ft, NOAA 1991–2020 normals) monthly mean temperatures, Nov–Mar.
 tmax <- c(52.3, 39.5, 39.8, 44.8, 54.1); tmin <- c(30.1, 21.8, 19.4, 23.9, 30.4); nd <- c(30, 31, 31, 28, 31)

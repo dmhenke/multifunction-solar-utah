@@ -245,6 +245,18 @@ The existing transmission corridor along the I-80 alignment is the obvious inter
 
 Interconnection cost is the single largest uncertainty and can plausibly exceed the entire monitoring and study budget by an order of magnitude.
 
+
+### 10.1 Funding
+
+| Component | Likely funders |
+|---|---|
+| Playa ground-mount arrays (on land) | Commercial finance and PPAs; Utah Renewable Communities as a possible buyer. Grants are neither needed nor likely. |
+| F1 over-brine test platform | FFSL Great Salt Lake Research Grant (next round opens Sept/Oct 2027), NSF CBET (brine corrosion, evaporation physics), DOE or NSF SBIR for corrosion-resistant hardware |
+| Evaporation and bird monitoring | GSL Research Grant, NSF GEO, USGS 104(b); partner with the state-funded GSL Evaporation Monitoring and Modeling project and the USGS Saline Lake program |
+| Water deliveries to the lake | Not applicable. The GSL Trust and Water Delivery Program buy water for the lake, and the project delivers none. |
+
+Full catalogue: `docs/08-funding-and-grants.md`.
+
 ---
 
 ## 11. Approval Sequence

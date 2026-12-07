@@ -320,11 +320,15 @@ Note also that LCOE is invariant to coverage fraction by construction here; only
 | FFSL Great Salt Lake Research Grants | Phase 1 GSL-relevant ecological and hydrodynamic questions | Directly relevant, state-administered, and signals alignment with the trustee |
 | Bureau of Reclamation WaterSMART | Evaporation-reduction demonstration on Reclamation-related infrastructure | Strong historical fit for canal and reservoir evaporation work |
 | USDA NRCS Conservation Innovation Grants / SARE | Agrivoltaics demonstration on working farms | The agrivoltaics track's natural home; pairs well with USU Extension |
-| DOE Solar Energy Technologies Office | Over-water PV performance, reliability, and ecological co-benefit research | Verify current solicitation status — federal solar research funding has been volatile through 2025–26 |
+| DOE solar research (former SETO, now within the Office of Critical Minerals and Energy Innovation) | Over-water PV performance, reliability, and ecological co-benefit research | No open terrestrial solar notice found as of Dec 2026; watch the consolidated DOE eXCHANGE |
+| NSF ENG CBET (Energy, Water and Resource Engineering; Transport Phenomena), NSF 26-518 | Evaporation and heat transfer under an elevated canopy; energy–water engineering | Accepted anytime; university PI; no cost share |
+| Rocky Mountain Power Blue Sky | Small, visible community-serving demonstration array | Rolling; 20–50% applicant share; 2026 filing reports excess funds |
 | Utah state appropriation | Legislative Water Development Commission is an established route | Requires a legislative champion; Rep. Nguyen is already engaged |
 | University seed and center funds | Phase 0–1 bridge | Wilkes Center (U of U), Utah Water Research Laboratory (USU) |
 | Philanthropy | Convening, workshop, and independent-science functions | GSL-focused funders are active and well-organized in Utah |
 | Utility / district cost-share | Phase 2 hardware | Hosts often fund the array if research funds the monitoring |
+
+**Site-by-site catalogue, eligibility, deadlines and funding stacks:** `docs/08-funding-and-grants.md` (status as of December 2026).
 
 **Verify all federal program availability and deadlines directly before relying on them** — the 2025–26 federal funding environment has been unstable and program status should not be assumed from prior-year information.
 

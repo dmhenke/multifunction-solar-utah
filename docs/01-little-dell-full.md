@@ -312,6 +312,19 @@ Note that **H3 and H4 are framed as equivalence tests, not null-hypothesis tests
 
 Levelized cost lands near **$118/MWh** in the playbook's screening model run on the elevated basis ($2.10/W_dc, 1,650 kWh/kWp); at the ≈1,500 kWh/kWp yield check it is ≈$130/MWh. At wholesale power values this does not pay for itself on electrons alone — which is precisely why §7 option 1 (retail-rate load offset) is the pivotal commercial question.
 
+
+### 10.1 Funding
+
+Grants can fund the research programme but not the array. A realistic split:
+
+| Phase | Likely funders |
+|---|---|
+| Evidence base (baseline monitoring, Signal Hill, treatment-basin pilot) | NSF CBET (EWRE or Transport Phenomena; accepted anytime), Wilkes Center seed grant, USGS 104(b) via the Utah Center for Water Resources Research, Rocky Mountain Power Blue Sky, Clean Water SRF loans for a wastewater-plant array |
+| Site characterization (bathymetry, geotechnical work, ice-collar prototype) | SLCDPU budget, Utah Energy Research Grant (*verify*), DOE or NSF SBIR if the venture leads |
+| Zone A construction (≈$11.5–12.3 M) | SLCDPU capital, bonds or a third-party PPA; up to $3 M from WaterSMART Enhancing Water Resources Projects with SLCDPU as applicant (next deadline 8 Sept 2027) |
+
+No federal tax credit is likely, and universities cannot apply to WaterSMART. Full catalogue: `docs/08-funding-and-grants.md`.
+
 ---
 
 ## 11. Removal and Reversibility

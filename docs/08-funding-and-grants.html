@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-setting="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funding and grants by site — Multifunction Solar on Utah's Public Waters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700|Spectral:400,500,600,700|JetBrains+Mono:400,500&display=swap"
+    />
+    <script>
+      // Applied before first paint to avoid a flash of the wrong theme.
+      (function () {
+        var setting = "system";
+        try {
+          setting = localStorage.getItem("theme-setting") || "system";
+        } catch (e) {
+          /* storage unavailable — fall back to system */
+        }
+        var resolved =
+          setting === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : setting;
+        document.documentElement.setAttribute("data-theme", resolved);
+        document.documentElement.setAttribute("data-theme-setting", setting);
+      })();
+    </script>
+    <style>
+      /* ---------------------------------------------------------------
+       * Theme variables — mirrors the al-folio clinical-teal palette used
+       * on davidhenke.github.io (_sass/_variables.scss, _sass/_themes.scss).
+       * --------------------------------------------------------------- */
+      :root {
+        color-scheme: light;
+        --global-bg-color: #ffffff;
+        --global-code-bg-color: rgba(181, 9, 172, 0.05);
+        --global-text-color: #000000;
+        --global-text-color-light: #828282;
+        --global-theme-color: #0d9488;
+        --global-hover-color: #0f766e;
+        --global-hover-text-color: #ffffff;
+        --global-footer-bg-color: #1c1c1d;
+        --global-footer-text-color: #e8e8e8;
+        --global-footer-link-color: #ffffff;
+        --global-divider-color: rgba(0, 0, 0, 0.1);
+        --global-card-bg-color: #ffffff;
+        --global-highlight-color: #b71c1c;
+        --global-surface-color: #fbfbfc;
+
+        --global-warning-block: #e7c000;
+        --global-warning-block-bg: #fff8d8;
+        --global-warning-block-text: #6b5900;
+        --global-warning-block-title: #b29400;
+        --global-danger-block: #cc0000;
+        --global-danger-block-bg: #ffe0e0;
+        --global-danger-block-text: #660000;
+        --global-danger-block-title: #cc0000;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --global-bg-color: #1c1c1d;
+        --global-code-bg-color: #2c3237;
+        --global-text-color: #e8e8e8;
+        --global-text-color-light: #828282;
+        --global-theme-color: #2dd4bf;
+        --global-hover-color: #2dd4bf;
+        --global-hover-text-color: #1c1c1d;
+        --global-footer-bg-color: #e8e8e8;
+        --global-footer-text-color: #1c1c1d;
+        --global-footer-link-color: #000000;
+        --global-divider-color: #424246;
+        --global-card-bg-color: #212529;
+        --global-highlight-color: #ff6b6b;
+        --global-surface-color: #161617;
+
+        --global-warning-block: #e7c000;
+        --global-warning-block-bg: #6b5900;
+        --global-warning-block-text: #fff2af;
+        --global-warning-block-title: #fff8d8;
+        --global-danger-block: #cc0000;
+        --global-danger-block-bg: #660000;
+        --global-danger-block-text: #ffb9b9;
+        --global-danger-block-title: #ffe0e0;
+      }
+
+      /* ----- Base ---------------------------------------------------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-feature-settings: "kern", "liga", "cv02", "cv03", "cv04", "cv11";
+        letter-spacing: 0.005em;
+        line-height: 1.7;
+        color: var(--global-text-color);
+        background-color: var(--global-bg-color);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Spectral", Georgia, "Times New Roman", serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--global-text-color);
+      }
+
+      code,
+      pre,
+      kbd,
+      tt {
+        font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.86em;
+        background-color: var(--global-code-bg-color);
+        padding: 0.15rem 0.4rem;
+        border-radius: 3px;
+      }
+
+      a {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+
+      /* ----- Navbar -------------------------------------------------- */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        padding: 0.85rem 1.5rem;
+        background-color: color-mix(in srgb, var(--global-bg-color) 88%, transparent);
+        backdrop-filter: saturate(180%) blur(12px);
+        -webkit-backdrop-filter: saturate(180%) blur(12px);
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .navbar__brand {
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--global-text-color);
+      }
+
+      .navbar__brand:hover {
+        color: var(--global-theme-color);
+      }
+
+      .navbar__links {
+        display: flex;
+        gap: 1.25rem;
+        margin-left: auto;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .navbar__links a {
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--global-text-color);
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .navbar__links a:hover,
+      .navbar__links a.is-current {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 0.35rem;
+        color: var(--global-text-color);
+        transition: color 0.18s ease;
+      }
+
+      .theme-toggle:hover {
+        color: var(--global-theme-color);
+      }
+
+      /* ----- Page header --------------------------------------------- */
+      .page-header {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 3.25rem 1.5rem 1.75rem;
+      }
+
+      .page-header__eyebrow {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--global-theme-color);
+        margin-bottom: 0.6rem;
+      }
+
+      .page-header h1 {
+        font-size: 2.4rem;
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+      }
+
+      .page-header p {
+        font-size: 1.08rem;
+        color: var(--global-text-color-light);
+        max-width: 62ch;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 1.5rem 3rem;
+      }
+
+      /* ----- Tabs ---------------------------------------------------- */
+      .tabs {
+        display: flex;
+        gap: 0.25rem;
+        border-bottom: 1px solid var(--global-divider-color);
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .tab-button {
+        background: transparent;
+        border: none;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--global-text-color-light);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .tab-button:hover {
+        color: var(--global-theme-color);
+      }
+
+      .tab-button.active {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.25s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ----- Content card -------------------------------------------- */
+      .content {
+        background-color: var(--global-card-bg-color);
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+        padding: 2.25rem;
+      }
+
+      .content h2 {
+        font-size: 1.75rem;
+        margin-top: 2.2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid var(--global-divider-color);
+      }
+
+      .content h2:first-child {
+        margin-top: 0;
+      }
+
+      .content h3 {
+        font-size: 1.28rem;
+        margin-top: 1.9rem;
+        margin-bottom: 0.7rem;
+        color: var(--global-theme-color);
+      }
+
+      .content p {
+        margin-bottom: 1rem;
+      }
+
+      .content ul,
+      .content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.15rem;
+      }
+
+      .content li {
+        margin-bottom: 0.45rem;
+      }
+
+      .content em {
+        color: var(--global-text-color-light);
+      }
+
+      /* Understated teal underline that thickens on hover. */
+      .content a {
+        background-image: linear-gradient(var(--global-theme-color), var(--global-theme-color));
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 100% 1px;
+        transition: background-size 0.2s ease;
+      }
+
+      .content a:hover {
+        background-size: 100% 2px;
+      }
+
+      /* ----- Tables --------------------------------------------------- */
+      .content table {
+        width: 100%;
+        margin: 1.5rem 0;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+      }
+
+      .content table th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--global-text-color-light);
+        text-align: left;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 2px solid var(--global-divider-color);
+      }
+
+      .content table td {
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--global-divider-color);
+        vertical-align: top;
+      }
+
+      .content table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .content table tbody tr:hover {
+        background-color: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      /* ----- Callout blocks ------------------------------------------- */
+      .alert,
+      .note {
+        margin: 1.75rem 0;
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      .alert {
+        border-left: 3px solid var(--global-danger-block);
+        background-color: var(--global-danger-block-bg);
+        color: var(--global-danger-block-text);
+      }
+
+      .alert strong {
+        color: var(--global-danger-block-title);
+      }
+
+      .note {
+        border-left: 3px solid var(--global-warning-block);
+        background-color: var(--global-warning-block-bg);
+        color: var(--global-warning-block-text);
+      }
+
+      .note strong {
+        color: var(--global-warning-block-title);
+      }
+
+      .caution {
+        color: var(--global-highlight-color);
+      }
+
+      /* ----- Diagrams -------------------------------------------------- */
+      .diagram {
+        margin: 2rem 0;
+        text-align: center;
+      }
+
+      .diagram img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid var(--global-divider-color);
+        background-color: #ffffff;
+      }
+
+      /* ----- Ecological impact report ------------------------------- */
+      .eco {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--global-divider-color);
+      }
+
+      .eco__scope,
+      .eco__sources {
+        color: var(--global-text-color-light);
+        font-size: 0.92rem;
+      }
+
+      .eco-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.9rem;
+        margin: 1.5rem 0 2rem;
+      }
+
+      .content a.eco-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+        background-color: var(--global-surface-color);
+        color: var(--global-text-color);
+        text-decoration: none;
+        border-bottom: 1px solid var(--global-divider-color);
+        transition: border-color 0.15s ease;
+      }
+
+      .content a.eco-card:hover {
+        border-color: var(--global-theme-color);
+      }
+
+      .eco-card__icon {
+        font-size: 1.4rem;
+        color: var(--global-theme-color);
+        line-height: 1;
+      }
+
+      .eco-card__title {
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+
+      .eco-card__tally {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.05rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+
+      .badge--beneficial {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+
+      .badge--adverse {
+        color: var(--global-danger-block-title);
+        background-color: var(--global-danger-block-bg);
+      }
+
+      .badge--mixed {
+        color: var(--global-warning-block-text);
+        background-color: var(--global-warning-block-bg);
+      }
+
+      .badge--neutral {
+        color: var(--global-text-color-light);
+        border-color: var(--global-divider-color);
+      }
+
+      .eco-matrix td:nth-child(3) {
+        white-space: nowrap;
+      }
+
+      details.eco-domain {
+        margin: 1rem 0;
+        padding: 0.4rem 1.1rem 0.6rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
+      }
+
+      details.eco-domain summary {
+        cursor: pointer;
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 0.4rem 0;
+        color: var(--global-text-color);
+      }
+
+      details.eco-domain summary span {
+        color: var(--global-theme-color);
+        margin-right: 0.3rem;
+      }
+
+      details.eco-domain[open] summary {
+        margin-bottom: 0.4rem;
+      }
+
+      /* ----- Quantitative projections ---------------------------------- */
+      .proj h4 {
+        font-family: "Inter", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 1.6rem 0 0.4rem;
+        color: var(--global-theme-color);
+      }
+
+      .proj-table td.ui {
+        font-family: "JetBrains Mono", Menlo, monospace;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .proj-note {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--global-text-color-light);
+      }
+
+      .grade {
+        display: inline-block;
+        min-width: 1.4rem;
+        text-align: center;
+        padding: 0 0.35rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: 1px solid var(--global-divider-color);
+      }
+
+      .grade--A {
+        color: var(--global-text-color-light);
+      }
+
+      .grade--B {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+
+      .grade--C {
+        color: var(--global-warning-block-text);
+        background-color: var(--global-warning-block-bg);
+      }
+
+      /* ----- Ecology tab ------------------------------------------------ */
+      .eco-jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 1.5rem;
+      }
+
+      .content .eco-jump a {
+        padding: 0.3rem 0.8rem;
+        border: 1px solid var(--global-theme-color);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        border-bottom-width: 1px;
+      }
+
+      .content .eco-jump a:hover {
+        background-color: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+      }
+
+      .eco-compare th[scope="row"] {
+        white-space: nowrap;
+        font-family: "Spectral", Georgia, serif;
+        font-size: 1.05rem;
+        vertical-align: top;
+      }
+
+      .eco-compare td {
+        vertical-align: top;
+        width: 45%;
+      }
+
+      .eco-compare__icon {
+        color: var(--global-theme-color);
+      }
+
+      .eco-compare__tally {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.5rem;
+      }
+
+      .eco-compare .ui,
+      .proj-table .ui {
+        font-family: "JetBrains Mono", Menlo, monospace;
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .eco__na {
+        color: var(--global-text-color-light);
+      }
+
+      /* ----- Footer ---------------------------------------------------- */
+      footer.site-footer {
+        background-color: var(--global-footer-bg-color);
+        color: var(--global-footer-text-color);
+        font-size: 0.88rem;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      footer.site-footer a {
+        color: var(--global-footer-link-color);
+        text-decoration: underline;
+      }
+
+      footer.site-footer p + p {
+        margin-top: 0.4rem;
+        color: var(--global-footer-text-color);
+        opacity: 0.75;
+      }
+
+      @media (max-width: 600px) {
+        .page-header h1 {
+          font-size: 1.85rem;
+        }
+        .content {
+          padding: 1.4rem;
+        }
+      }
+    
+      .doc { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+      .doc__back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
+      .doc h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 1.2rem; }
+      .doc h2 { font-size: 1.55rem; margin: 2.4rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--global-divider-color); }
+      .doc h3 { font-size: 1.25rem; margin: 1.8rem 0 0.6rem; }
+      .doc h4 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; color: var(--global-theme-color); }
+      .doc p, .doc ul, .doc ol, .doc blockquote, .doc pre { margin-bottom: 1rem; }
+      .doc ul, .doc ol { padding-left: 1.6rem; }
+      .doc li { margin-bottom: 0.35rem; }
+      .doc hr { border: 0; border-top: 1px solid var(--global-divider-color); margin: 2rem 0; }
+      .doc blockquote { border-left: 3px solid var(--global-theme-color); padding: 0.4rem 1rem; color: var(--global-text-color-light); }
+      .doc pre { overflow-x: auto; padding: 1rem; border-radius: 8px; background: var(--global-code-bg-color); }
+      .doc pre code { background: none; padding: 0; }
+      .doc img { max-width: 100%; height: auto; border: 1px solid var(--global-divider-color); border-radius: 8px; background: #fff; margin: 0.5rem 0 1.2rem; }
+      .doc table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: 0.9rem; display: block; overflow-x: auto; }
+      .doc th, .doc td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--global-divider-color); text-align: left; vertical-align: top; }
+      .doc th { font-weight: 600; border-bottom-width: 2px; }
+      .doc a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+      .doc__nav { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar__brand" href="https://dmhenke.github.io/davidhenke2.github.io/">David Henke</a>
+      <div class="navbar__links">
+        <a href="https://dmhenke.github.io/davidhenke2.github.io/">about</a>
+        <a href="https://dmhenke.github.io/davidhenke2.github.io/projects/">projects</a>
+        <a href="https://github.com/dmhenke/multifunction-solar-utah">repository</a>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light, dark, or system colour theme"
+          title="Toggle theme"
+        >
+          <span id="theme-icon" aria-hidden="true">&#9788;</span>
+        </button>
+      </div>
+    </nav>
+    <main class="doc">
+      <a class="doc__back" href="../index.html">&larr; Back to the site</a>
+<h1>Funding and Grants — Little Dell Reservoir and Great Salt Lake</h1>
+<p><strong>Status as of 7 December 2026.</strong> Programs, deadlines and eligibility change often, especially at federal agencies after the 2025 reorganizations. Confirm every entry with the funder before planning around it. Items marked <em>verify</em> could not be confirmed from a current official source.</p>
+<hr />
+<h2>1. The funding landscape in brief</h2>
+<ul>
+<li><strong>Grants can pay for research, not for the array.</strong> Most of the programs below fund measurement, design studies, prototypes and monitoring. None is large enough, or aimed at, the ≈$11.5–12.3 M capital cost of Little Dell Zone A. Construction capital has to come from the owner (SLCDPU or a partner), bonds, or a third-party power purchase agreement.</li>
+<li><strong>The federal solar office changed.</strong> In November 2025 DOE dropped the Office of Energy Efficiency and Renewable Energy (EERE) from its organization chart and folded the Solar Energy Technologies Office (SETO) into a new <strong>Office of Critical Minerals and Energy Innovation (CMEI)</strong>. The FY2026 budget request proposed no solar funding, but Congress appropriated about $220 M for solar. The 2026 solar funding notices found so far had already closed, and the most recent was for space solar cells.</li>
+<li><strong>No federal tax credit is likely.</strong> Solar projects that started construction after 4 July 2026 must be in service by 31 December 2027 to claim the main federal credit (Section 48E). Little Dell cannot meet that date. EPA's Solar for All program, which funded solar in Utah, has been terminated.</li>
+<li><strong>Federal awards now carry more risk.</strong> NSF solicitations state that awards may include <em>termination for convenience</em>. Pair any federal award with state, utility or university money so the monitoring record survives if a federal award ends early.</li>
+<li><strong>Who applies matters.</strong> NSF does not fund unaffiliated individuals: the applicant must be an institution, such as a university. Reclamation's WaterSMART programs fund water and power districts, not universities. SBIR/STTR requires a small business. Decide early which entity leads each proposal: a university PI, SLCDPU, or the venture.</li>
+</ul>
+<hr />
+<h2>2. Program catalogue</h2>
+<p>Fit: <strong>High</strong> = directly matches a project need; <strong>Med</strong> = fits with framing or a partner; <strong>Low</strong> = marginal; <strong>None</strong> = not a fit.</p>
+<h3>2.1 Department of Energy</h3>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What it funds</th>
+<th>Applicant</th>
+<th>Size / match</th>
+<th>Status (Dec 2026)</th>
+<th>Little Dell</th>
+<th>GSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CMEI solar programs</strong> (former SETO)</td>
+<td>Solar R&amp;D, integration and validation</td>
+<td>Universities, companies, labs</td>
+<td>Varies by notice</td>
+<td>No open terrestrial solar notice found; 2026 notices closed (latest due 8 Oct 2026). Watch the consolidated DOE eXCHANGE.</td>
+<td>Med</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>DOE SBIR/STTR</strong></td>
+<td>Small-business R&amp;D, Phase I → II</td>
+<td>Small business (the venture), with a university partner for STTR</td>
+<td>Phase I ≈$200 k; Phase II larger</td>
+<td>Reauthorized April 2026 through 30 Sept 2031; topic calls <em>verify</em></td>
+<td>Med (ice-collar and rack products)</td>
+<td>Low (brine-corrosion materials)</td>
+</tr>
+<tr>
+<td><strong>Grid Resilience (GRID) formula grant</strong>, via the Utah Office of Energy Development</td>
+<td>Grid hardening by utilities</td>
+<td>Utilities</td>
+<td>$11 M added to Utah's allocation</td>
+<td>Open to utilities; OED offers application help</td>
+<td>Low</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 National Science Foundation</h3>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What it funds</th>
+<th>Applicant</th>
+<th>Size / match</th>
+<th>Status (Dec 2026)</th>
+<th>Little Dell</th>
+<th>GSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ENG CBET — Energy, Water and Resource Engineering (EWRE)</strong>, NSF 26-518</td>
+<td>Foundational engineering research on managing energy and water</td>
+<td>University PI</td>
+<td>No cost share allowed; program total ≈$100 M across 225–275 awards</td>
+<td><strong>Accepted anytime</strong>; email a one-page summary to cbet-ewre@nsf.gov first</td>
+<td><strong>High</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>ENG CBET — Transport Phenomena</strong>, same solicitation</td>
+<td>Heat and mass transfer (for example, evaporation and heat exchange under an open canopy)</td>
+<td>University PI</td>
+<td>As above</td>
+<td>Accepted anytime</td>
+<td><strong>High</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>Planning, EAGER and RAPID grants</strong> (PAPPG Ch. II.F)</td>
+<td>Small, fast exploratory awards</td>
+<td>University PI</td>
+<td>Small; program-officer approval needed</td>
+<td>Encouraged in the 2026 solicitations</td>
+<td><strong>High</strong> (baseline year)</td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>GEO core</strong> (NSF 26-516; hydrology and limnology)</td>
+<td>Earth-system and hydrologic research</td>
+<td>University PI</td>
+<td>Standard</td>
+<td>Active; deadlines <em>verify</em></td>
+<td>Med</td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>Energy-Water Security consortia</strong> (BAA 49100426R0009)</td>
+<td>Multi-sector consortia; Colorado River Basin priority</td>
+<td>Consortia</td>
+<td>Two phases</td>
+<td>Phase 1 white papers closed 6 Aug 2026; Phase 2 <em>verify</em></td>
+<td>Low (outside the basin)</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>NSF SBIR/STTR</strong></td>
+<td>Small-business R&amp;D</td>
+<td>Small business</td>
+<td>Phase I/II</td>
+<td>Active</td>
+<td>Med</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>EPSCoR</strong></td>
+<td>Research capacity in eligible states</td>
+<td>Jurisdictions</td>
+<td>Large</td>
+<td>Utah's current eligibility <em>verify</em></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Bureau of Reclamation</h3>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What it funds</th>
+<th>Applicant</th>
+<th>Size / match</th>
+<th>Status (Dec 2026)</th>
+<th>Little Dell</th>
+<th>GSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WaterSMART Enhancing Water Resources Projects</strong> (R26AS00017)</td>
+<td>Multi-use water projects: conservation, infrastructure, watershed; priority to projects balancing agriculture, recreation, fisheries and power</td>
+<td>Category A: water and power districts and states (for example SLCDPU or the Metropolitan Water District of Salt Lake &amp; Sandy); Category B: nonprofits partnered with Category A. <strong>Universities are not eligible.</strong></td>
+<td>$50 k–$3 M; ≈30 awards from $60 M; cost share required</td>
+<td>Open; <strong>second deadline 8 Sept 2027, 4 pm MDT</strong></td>
+<td>Med (SLCDPU applies; the water case must rest on water quality, since evaporation saved is ≈75 af/yr)</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>WaterSMART Water and Energy Efficiency Grants</strong></td>
+<td>Water savings, with renewable energy tied to water infrastructure in past rounds</td>
+<td>Water and power districts</td>
+<td>Cost share</td>
+<td>FY2026 notice expected by end of 2026; renewable-energy eligibility <em>verify</em></td>
+<td>Low</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>WaterSMART Applied Science</strong></td>
+<td>Data and tools for water management</td>
+<td>Districts; partners <em>verify</em></td>
+<td>Cost share</td>
+<td>Page under maintenance <em>verify</em></td>
+<td>Med (evaporation data)</td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>Science and Technology (S&amp;T) Program</strong></td>
+<td>Internal Reclamation research, with external partners contributing cost share</td>
+<td>Reclamation researcher leads; outside partners co-fund</td>
+<td>FY2026: $1.95 M across 17 projects</td>
+<td>Annual call; FY2027 priorities in the Innovation Strategy Implementation Plan</td>
+<td>Med (a comparison site at a Reclamation reservoir such as Deer Creek or Jordanelle)</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 State of Utah</h3>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What it funds</th>
+<th>Applicant</th>
+<th>Size / match</th>
+<th>Status (Dec 2026)</th>
+<th>Little Dell</th>
+<th>GSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Great Salt Lake Research Grant</strong> (Division of Forestry, Fire and State Lands)</td>
+<td>Research that informs lake management</td>
+<td>Researchers, agencies, nonprofits</td>
+<td>2025 round: 28 proposals, $3.3 M requested, 4 funded</td>
+<td>FY2028 window closed; decisions by end of January 2027; <strong>next round opens Sept/Oct 2027</strong></td>
+<td>None</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td><strong>GSL Watershed Enhancement Trust / Water Delivery Program</strong></td>
+<td>Water deliveries to the lake; wetland habitat</td>
+<td>Water-right holders, partners</td>
+<td>Up to $53 M</td>
+<td>Recent rounds closed</td>
+<td>None</td>
+<td><strong>None</strong> — the project delivers no water to the lake (F1 saves ≈5.6 af/yr)</td>
+</tr>
+<tr>
+<td><strong>Utah Energy Research Grant Program</strong> (Office of Energy Development)</td>
+<td>Energy research</td>
+<td>Researchers <em>verify</em></td>
+<td>$1 M/yr ongoing (2023 appropriation)</td>
+<td>Current status <em>verify</em></td>
+<td>Med</td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>Gigawatt Fellowship</strong> (OED with USU's Janet Quinney Lawson Institute)</td>
+<td>Policy research supporting Operation Gigawatt</td>
+<td>Fellowship, not an open grant</td>
+<td>—</td>
+<td>A fellow is in place</td>
+<td>Partnership route</td>
+<td>Partnership route</td>
+</tr>
+<tr>
+<td><strong>Clean Water State Revolving Fund</strong> (Utah Water Quality Board)</td>
+<td>Low-cost <strong>loans</strong> for treatment works; federal rules allow on-site solar that powers treatment works</td>
+<td>Municipal wastewater systems</td>
+<td>Loan</td>
+<td>Utah's 2026 intended use plan <em>verify</em></td>
+<td>Low (Little Dell is culinary); <strong>High for the treatment-basin pilot</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>USGS 104(b) program</strong> via the Utah Center for Water Resources Research (Utah Water Research Laboratory, USU)</td>
+<td>Small seed grants, often student-led</td>
+<td>Utah university researchers</td>
+<td>Small (≈$10 k is typical in other states); 1:1 non-federal match</td>
+<td>2026–27 call closed 3 April 2026; next call expected spring 2027</td>
+<td>Med (baseline oxygen, temperature, evaporation pans)</td>
+<td>Med</td>
+</tr>
+</tbody>
+</table>
+<h3>2.5 Utility, city and university sources</h3>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What it funds</th>
+<th>Applicant</th>
+<th>Size / match</th>
+<th>Status (Dec 2026)</th>
+<th>Little Dell</th>
+<th>GSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rocky Mountain Power Blue Sky community project funds</strong></td>
+<td>Capital for community-serving renewable installations</td>
+<td>Non-residential community sites in Rocky Mountain Power territory</td>
+<td>Applicant pays 20–50% of eligible cost</td>
+<td>Rolling, open call; a 2026 filing to the Public Service Commission reports <strong>excess available funds</strong></td>
+<td>Med (a small, visible demonstration platform or educational site)</td>
+<td>Med (a shoreline demonstration)</td>
+</tr>
+<tr>
+<td><strong>Utah Renewable Communities</strong></td>
+<td>Not a grant: a community renewable-power program that buys new renewable supply</td>
+<td>—</td>
+<td>—</td>
+<td>Salt Lake City joined in April 2026; launch and contracts <em>verify</em></td>
+<td>Possible buyer of the power</td>
+<td>Possible buyer of the playa output</td>
+</tr>
+<tr>
+<td><strong>Wilkes Center for Climate Science &amp; Policy</strong> (University of Utah) faculty seed grants</td>
+<td>Early-stage climate research</td>
+<td>University of Utah faculty</td>
+<td>Small</td>
+<td>2025/26 cycle; 2026/27 call <em>verify</em></td>
+<td><strong>High</strong> (baseline year)</td>
+<td>Med</td>
+</tr>
+<tr>
+<td><strong>Wilkes Climate Innovation Prize</strong></td>
+<td>Climate ventures</td>
+<td>Startups</td>
+<td>$250 k top prize</td>
+<td>2026 deadline (28 Feb) passed; 2027 cycle <em>verify</em></td>
+<td>Med (venture route)</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Little Dell — funding stack by phase</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Work</th>
+<th>Indicative cost</th>
+<th>Most likely funders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0–1. Evidence base</strong> (years 1–2)</td>
+<td>Literature synthesis; instrumenting Signal Hill; baseline evaporation, oxygen and temperature; a treatment-basin pilot</td>
+<td>≈$0.3–1.5 M</td>
+<td>NSF CBET (EWRE or Transport Phenomena), or a Planning/EAGER award first; Wilkes seed grant; USGS 104(b) for student work; Blue Sky and the Clean Water SRF for the treatment-basin array; Reclamation S&amp;T for a comparison at a Reclamation reservoir</td>
+</tr>
+<tr>
+<td><strong>2. Site characterization</strong> (years 2–3)</td>
+<td>Bathymetry, geotechnical borings, a winter ice-collar prototype, a wind study</td>
+<td>≈$0.5–1.5 M <em>(planning estimate)</em></td>
+<td>SLCDPU budget; Utah Energy Research Grant; DOE or NSF SBIR for the collar if the venture leads; an NSF CBET supplement for the prototype</td>
+</tr>
+<tr>
+<td><strong>3. Zone A demonstration</strong> (≈5 MW_dc)</td>
+<td>Construction plus 2 winters of monitoring</td>
+<td>≈$11.5–12.3 M capital; monitoring ≈$0.3–0.6 M/yr</td>
+<td><strong>Capital:</strong> SLCDPU, bonds or a third-party PPA, plus up to $3 M from WaterSMART Enhancing Water Resources Projects (SLCDPU as applicant, with cost share). <strong>Monitoring:</strong> a renewed NSF award. <strong>Offtake:</strong> behind-the-meter use or Utah Renewable Communities.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Point for the argument:</strong> grants can plausibly fund the research programme (on the order of $1–3 M over five years) but not the build. Present the research as grant-funded and the array as a utility asset whose case rests on power value. This matches the economics in the strategy playbook (§7).</p>
+<hr />
+<h2>4. Great Salt Lake — funding stack by component</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Most likely funders</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Playa ground-mount arrays</strong> (on land)</td>
+<td>Commercial finance, PPAs, Utah Renewable Communities as a buyer</td>
+<td>A conventional energy project. Grants are neither needed nor likely. The decisive approvals are the state sovereign-lands lease and interconnection.</td>
+</tr>
+<tr>
+<td><strong>F1 over-brine test platform</strong></td>
+<td>GSL Research Grant (next round Sept/Oct 2027); NSF CBET (brine-corrosion materials or evaporation physics); DOE or NSF SBIR for corrosion-resistant hardware</td>
+<td>Research only. Frame it as answering the open question of whether any over-water PV has multi-year data in brine above ≈100 g/L.</td>
+</tr>
+<tr>
+<td><strong>Evaporation and bird monitoring</strong></td>
+<td>GSL Research Grant; NSF GEO; USGS 104(b)</td>
+<td>Partner rather than compete. The state has already funded <em>GSL Evaporation Monitoring and Modeling</em> (Utah Division of Water Resources, FY2027–28) and the Intermountain Shorebird Survey. The USGS Saline Lake Ecosystems program is a federal research partner.</td>
+</tr>
+<tr>
+<td><strong>Water deliveries to the lake</strong></td>
+<td>—</td>
+<td>Not applicable. The GSL Trust and Water Delivery Program buy water for the lake, and this project delivers none.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Strategy notes</h2>
+<ol>
+<li><strong>Start with NSF CBET.</strong> It accepts proposals at any time, needs no cost share, and frames the evaporation and heat-transfer question as foundational engineering, which matches NSF's current emphasis. Send the one-page summary to the program team before writing.</li>
+<li><strong>Recruit SLCDPU as the WaterSMART applicant for Phase 3.</strong> Universities cannot apply. The 8 September 2027 deadline sets the date by which SLCDPU's support must be secured.</li>
+<li><strong>Treat the GSL Research Grant as the main GSL vehicle.</strong> The next window opens Sept/Oct 2027. A strong application will cite a partnership with the Division of Water Resources' evaporation project.</li>
+<li><strong>Use Blue Sky for something visible and small.</strong> The program reports excess funds. A small demonstration at a treatment plant or visitor site is the kind of community-serving project it funds.</li>
+<li><strong>Match language to funders honestly.</strong> NSF wants foundational research. Reclamation prioritizes multiple uses and cites the <em>Unleashing American Energy</em> executive order. Utah emphasizes Operation Gigawatt, the goal of doubling the state's power production. Describe the same project accurately in each frame, and do not overstate water savings.</li>
+<li><strong>Settle the institutional home first.</strong> An NSF proposal needs a university or other eligible organization, and an SBIR needs a small business. That decision determines which half of this table is reachable.</li>
+</ol>
+<h3>Next deadlines</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any time</td>
+<td>NSF CBET (EWRE, Transport Phenomena); Blue Sky (rolling)</td>
+</tr>
+<tr>
+<td>End of 2026 (expected)</td>
+<td>Reclamation Water and Energy Efficiency Grants FY2026 notice</td>
+</tr>
+<tr>
+<td>End of January 2027</td>
+<td>GSL Research Grant FY2028 decisions announced</td>
+</tr>
+<tr>
+<td>Spring 2027 (expected)</td>
+<td>USGS 104(b) call, Utah Center for Water Resources Research</td>
+</tr>
+<tr>
+<td>8 September 2027</td>
+<td>WaterSMART Enhancing Water Resources Projects, second deadline</td>
+</tr>
+<tr>
+<td>Sept/Oct 2027</td>
+<td>GSL Research Grant, next round opens</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.solarpowerworldonline.com/2025/11/doe-removes-renewable-energy-offices-prioritizing-fossil-fuels-and-nuclear-power/">DOE reorganization: Solar Power World (Nov 2025)</a></li>
+<li><a href="https://www.hklaw.com/en/insights/publications/2025/11/doe-releases-updated-agency-structure-and-organization-chart">Holland &amp; Knight: DOE releases updated agency structure (Nov 2025)</a></li>
+<li><a href="https://www.utilitydive.com/news/department-energy-appropriations-solar-wind-trump/810278/">Utility Dive: DOE appropriations for solar and wind</a></li>
+<li><a href="https://www.energy.gov/sites/default/files/2025-06/doe-fy-2026-vol-4-eere.pdf">DOE FY2026 Congressional Justification, EERE volume</a></li>
+<li><a href="https://www.energy.gov/cmei/funding">DOE CMEI funding opportunities</a></li>
+<li><a href="https://pv-magazine-usa.com/2026/09/11/doe-seeks-mass-radiation-tolerance-and-durability-in-space-solar-cell-manufacturing/">pv magazine: DOE space solar cell funding (Sept 2026)</a></li>
+<li><a href="https://exchange.energy.gov/">DOE consolidated eXCHANGE</a></li>
+<li><a href="https://www.sba.gov/article/2026/04/13/administrator-loeffler-applauds-sbir-sttr-reauthorization">SBA: SBIR/STTR reauthorization (April 2026)</a></li>
+<li><a href="https://www.everycrsreport.com/reports/IN12705.html">CRS: SBIR/STTR reauthorized after six-month lapse</a></li>
+<li><a href="https://www.utahbusiness.com/press-releases/2026/11/19/utah-receive-11-million-advance-grid-infrastructure-interested-utilities/">Utah Business: Utah receives $11 M for grid infrastructure (Nov 2026)</a></li>
+<li><a href="https://www.nsf.gov/funding/opportunities/engineering-eng-chemical-bioengineering-energy-transport/nsf26-518/solicitation">NSF 26-518: ENG CBET solicitation</a></li>
+<li><a href="https://www.nsf.gov/funding/opportunities/geo-core-geosciences-research-atmospheric-geospace-earth-ocean/nsf26-516/solicitation">NSF 26-516: GEO core</a></li>
+<li><a href="https://doresearch.stanford.edu/node/4000489">NSF Energy-Water Security consortia (Stanford research office summary)</a></li>
+<li><a href="https://simpler.grants.gov/opportunity/a940c518-8df8-4df8-ad9b-e1a5c84d48eb">Reclamation WaterSMART Enhancing Water Resources Projects, R26AS00017</a></li>
+<li><a href="https://www.usbr.gov/watersmart/docs/newsletters/WaterSMART_Newsletter-Summer2026.pdf">WaterSMART newsletter, Summer 2026</a></li>
+<li><a href="https://www.usbr.gov/research/st/index.html">Reclamation Science and Technology Program</a></li>
+<li><a href="https://www.usbr.gov/newsroom/news-release/5390">Reclamation FY2026 S&amp;T awards</a></li>
+<li><a href="https://ffsl.utah.gov/funding/gsl-research-grant/">Utah FFSL Great Salt Lake Research Grant</a></li>
+<li><a href="https://greatsaltlake.utah.gov/water-delivery/">Great Salt Lake Water Delivery Program</a></li>
+<li><a href="https://www.ksl.com/article/51349989/great-salt-lake-is-back-on-the-decline-its-also-receiving-53m-to-help-save-it">KSL: Great Salt Lake receiving $53 M</a></li>
+<li><a href="https://www.usgs.gov/special-topics/saline-lake-ecosystems-integrated-water-availability-assessment">USGS Saline Lake Ecosystems Integrated Water Availability Assessment</a></li>
+<li><a href="https://energy.utah.gov/about/operation-gigawatt/">Utah Office of Energy Development: Operation Gigawatt</a></li>
+<li><a href="https://www.usu.edu/today/story/new-gigawatt-fellowship-to-guide-utahs-plan-to-increase-electrical-generating-capacity">USU: Gigawatt Fellowship</a></li>
+<li><a href="https://le.utah.gov/interim/2025/pdf/00001996.pdf">Utah Legislature interim document listing the Utah Energy Research Grant Program</a></li>
+<li><a href="https://deq.utah.gov/water-quality/financial-assistance-programs-water-quality">Utah DEQ: water-quality financial assistance</a></li>
+<li><a href="https://epa.gov/cwsrf/clean-water-state-revolving-fund-projects">EPA: Clean Water SRF projects</a></li>
+<li><a href="https://energy.utah.gov/homepage/programs/solar-for-all">Utah OED: Solar for All</a></li>
+<li><a href="https://uwrl.usu.edu/research/ucwrr/2026-ucwrr-104b-rfp">Utah Center for Water Resources Research: 2026 104(b) RFP</a></li>
+<li><a href="https://pscdocs.utah.gov/electric/26docs/2603517/345432RMPRplyCmnts5-18-2026.pdf">Rocky Mountain Power reply comments on Blue Sky, Utah PSC (May 2026)</a></li>
+<li><a href="https://www.pacificpower.net/blueskyfunds">Blue Sky community project applications</a></li>
+<li><a href="https://www.slc.gov/blog/2026/04/22/salt-lake-city-adopts-ordinance-enabling-community-wide-access-to-net-100-renewable-electricity/">Salt Lake City joins the Community Clean Energy Program (April 2026)</a></li>
+<li><a href="https://wilkescenter.utah.edu/funding-opportunities/faculty-seed-grant/">Wilkes Center faculty seed grant</a></li>
+<li><a href="https://wilkescenter.utah.edu/prize/2026-climate-innovation-prize/">Wilkes Climate Innovation Prize 2026</a></li>
+<li><a href="https://www.eitc.irs.gov/pub/irs-drop/n-25-42.pdf">IRS Notice 2025-42</a></li>
+</ul>
+      <p class="doc__nav"><strong>Other documents:</strong> <a href="00-overview.html">Strategy overview</a> · <a href="00-strategy-playbook.html">Strategy playbook</a> · <a href="01-little-dell-summary.html">Little Dell — summary</a> · <a href="01-little-dell-full.html">Little Dell — pre-feasibility site plan</a> · <a href="02-great-salt-lake-summary.html">Great Salt Lake — summary</a> · <a href="02-great-salt-lake-full.html">Great Salt Lake — pre-feasibility site plan</a> · <a href="03-little-dell-ecological-impact.html">Little Dell — ecological impact report</a> · <a href="04-great-salt-lake-ecological-impact.html">Great Salt Lake — ecological impact report</a> · <a href="05-quantitative-ecological-projections.html">Quantitative ecological projections</a> · <a href="06-little-dell-engineering-tilt-wind-ice.html">Little Dell — engineering: tilt, wind and ice</a> · <a href="07-high-elevation-precedents-and-talking-points.html">High-elevation precedents, critiques and talking points</a><br />
+      <a href="08-funding-and-grants.md">View markdown source</a></p>
+    </main>
+    <footer class="site-footer">
+      <p>Class 5 pre-feasibility documentation · Multifunction Solar on Utah's Public Waters and Working Lands</p>
+    </footer>
+    <script>
+      // ----- Theme toggle: system -> light -> dark, matching al-folio ---
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.getElementById("theme-toggle");
+        var icon = document.getElementById("theme-icon");
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var ICONS = { system: "◑", light: "☀", dark: "☽" };
+
+        function read() {
+          try {
+            return localStorage.getItem("theme-setting") || "system";
+          } catch (e) {
+            return "system";
+          }
+        }
+
+        function apply(setting) {
+          var resolved = setting === "system" ? (media.matches ? "dark" : "light") : setting;
+          root.setAttribute("data-theme", resolved);
+          root.setAttribute("data-theme-setting", setting);
+          icon.textContent = ICONS[setting];
+          toggle.title = "Theme: " + setting;
+        }
+
+        apply(read());
+
+        toggle.addEventListener("click", function () {
+          var order = ["system", "light", "dark"];
+          var next = order[(order.indexOf(read()) + 1) % order.length];
+          try {
+            localStorage.setItem("theme-setting", next);
+          } catch (e) {
+            /* storage unavailable — theme still applies for this page view */
+          }
+          apply(next);
+        });
+
+        media.addEventListener("change", function () {
+          if (read() === "system") apply("system");
+        });
+      })();
+    </script>
+  </body>
+</html>

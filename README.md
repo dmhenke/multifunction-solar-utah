@@ -132,6 +132,10 @@ Evaporation suppression is set at ≈40% for an elevated, open-sided canopy — 
 
 Lac des Toules (5,938 ft, Switzerland), Walden (8,100 ft, Colorado), Signal Hill (7,000 ft, Utah) and the pile-mounted HG14 array (China) show what actually goes wrong over cold water. The failures involved moorings frozen into the ice, unplanned winter level changes, earthing ripped off by ice movement, and snowdrift overload — not snow cover as such, which cost ≈3.5% of annual yield at Lac des Toules. Seasonally adjustable tilt gains ≈7% per panel but loses about a third of the energy per acre at Little Dell. Precedents also under-delivered on yield: the site plans' 1,650 kWh/kWp is probably ≈10% optimistic, and ≈1,500 is a realistic planning value. See `docs/07-high-elevation-precedents-and-talking-points.md`.
 
+### Little Dell grid connection
+
+Rocky Mountain Power, not the city, owns the grid. A Parleys Canyon transmission line (along I‑80, ≈1–2 mi from the dam, map-based estimate) could take the full ≈25 MW; distribution along SR‑65/I‑80 may take Zone A (≈5 MW); existing service at the dam suits a pilot. Using power on site or crediting it against SLCDPU loads is worth more than export, whose credit rate (Schedule 137) fell in March 2026. First step: ask RMP which feeder serves the dam and request a pre-application screen. See `docs/01-little-dell-full.md` §7.
+
 ### Funding and grants
 
 Grants can fund the research programme (on the order of $1–3 M over five years) but not construction. For Little Dell the best starting point is NSF ENG CBET (accepted anytime, university PI), with SLCDPU as the applicant to Reclamation's WaterSMART Enhancing Water Resources Projects for part of the Zone A build (next deadline 8 Sept 2027). For Great Salt Lake the main vehicle is the state's GSL Research Grant (next round opens Sept/Oct 2027); the playa arrays are commercial projects. DOE's solar office has been folded into the Office of Critical Minerals and Energy Innovation, and no federal tax credit is likely. See `docs/08-funding-and-grants.md`.

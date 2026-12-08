@@ -64,6 +64,12 @@ Details: `docs/06-little-dell-engineering-tilt-wind-ice.md`.
 
 ---
 
+## Grid Connection
+
+Rocky Mountain Power, not the city, owns the grid. Nearest options: existing service at the dam (pilot scale), SLCDPU penstock and pipeline loads, distribution along SR‑65/I‑80 (≈5 MW, ≈1–2 mi), and the Parleys Canyon transmission line (≈25 MW). First step: ask RMP which feeder serves the dam and request a pre-application screen. Details: full site plan §7.
+
+---
+
 ## Critical Constraints
 
 1. **Culinary source.** Glass–glass modules only (no polymer backsheets); 316 stainless or anodized-aluminium racks; precast concrete or stainless/duplex piles — no zinc galvanizing, coal-tar or biocidal coatings below water; all power electronics onshore.

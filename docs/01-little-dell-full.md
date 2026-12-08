@@ -240,13 +240,35 @@ Low tilt (10–15°) sheds snow poorly. Expect material winter production losses
 - 1500 V DC collection minimizes conductor size and loss over the ≈300–600 m water-to-shore run.
 - The onshore compound is sited near the existing access road terminus to avoid new ground disturbance and to keep all serviceable equipment outside the water body.
 
-**Three interconnection options, in order of preference — all require verification:**
+**Who owns the grid.** Salt Lake City does not operate an electric utility. Rocky Mountain Power (RMP) serves the city and Parleys Canyon, so "connecting to the grid" means either an RMP interconnection or wiring directly to an existing SLCDPU meter.
 
-1. **Behind-the-meter service to SLCDPU load.** If SLCDPU has metered load at or near the site, offsetting it at retail rates is worth substantially more per MWh than wholesale export. Per the companion strategy document's economics, **power value dominates project viability** — this option should be exhausted first.
-2. **Export to Rocky Mountain Power distribution** along the SR-65 corridor. Requires confirmation that distribution capacity exists; a ≈25 MW build-out will almost certainly require distribution upgrades or a transmission-level interconnection, which changes the cost picture materially.
-3. **Remote net metering / bill credit** applied against SLCDPU's larger loads elsewhere in its system (e.g. treatment and pumping facilities), avoiding a physical dedicated line. Availability depends on current Utah tariff structure — verify with RMP and the Public Service Commission.
+**What is known about nearby infrastructure.** No public source found names the substation or line voltage serving Little Dell. RMP describes one of its two main transmission feeds to Park City and the Wasatch Back as running up Parleys Canyon, almost certainly along the I‑80 corridor. That places a transmission line roughly 1–2 miles from the dam (an inference from the map, not a stated figure).
 
-**Data need:** confirm what electrical service already exists at the dam (dam instrumentation and the recreation area almost certainly have some service) and its capacity.
+### 7.1 Candidate connection points, nearest first
+
+| Option | Approx. distance | Suits | Notes |
+|---|---|---|---|
+| Existing service at Little Dell Dam and the recreation area | On site | Pilot, ≈0.1–1 MW | Dam instrumentation, outlet gates and recreation facilities must already have RMP service. Probably small, but the cheapest first step. |
+| Little Dell penstock and bypass-pipeline works | On site to ≈1 mi | Pilot or on-site use | SLCDPU is building a new penstock and a bypass pipeline from Little Dell to the Parleys treatment plant. Any valves or pumps there are SLCDPU load the array could serve directly. |
+| RMP distribution lines along SR‑65 / I‑80 near Mountain Dell | ≈1–2 mi | Zone A, ≈5 MW | Mountain distribution lines can often take a few MW; a full 5 MW may require an upgrade. RMP's study decides. |
+| Parleys Canyon transmission line | ≈1–2 mi (estimate) | Full build-out, ≈25 MW | Above ≈20 MW this becomes a transmission interconnection with an on-site substation: higher cost, longer queue. |
+| Parleys Water Treatment Plant (SLCDPU load) | ≈7–9 mi down canyon | Large SLCDPU load | A dedicated line this far is rarely economic; use a billing arrangement (7.2, item 2) instead. |
+
+### 7.2 Commercial structures, in order of value — all require verification
+
+1. **On-site use at retail value.** Offsetting SLCDPU load at the dam is worth the most per MWh, but the load there probably supports only a pilot.
+2. **Credit against SLCDPU loads elsewhere.** Ask RMP and the Public Service Commission whether a government customer can apply credit from this site to bills at other SLCDPU sites (meter aggregation), and whether Salt Lake City's renewable-supply arrangements (as used for the 80 MW Elektron Solar farm) could include an on-system array.
+3. **Net billing export (Schedule 137).** The export credit rate was *lowered* effective 1 March 2026, which weakens export economics.
+4. **Sale for the full build-out.** A qualifying-facility sale to RMP, or a supply contract through Utah Renewable Communities, at roughly wholesale value.
+
+### 7.3 First steps
+
+- **Ask RMP:** which substation and feeder serve Little Dell Dam, at what voltage and capacity; and request a pre-application screen for ≈5 MW and ≈25 MW at the dam.
+- **Ask SLCDPU:** the dam's electric service details, 12 months of meter data, and planned loads for the penstock project.
+- **Desk check:** Open Infrastructure Map (openinframap.org) shows mapped lines and substations around Mountain Dell and Parleys Summit. Treat it as a first look and confirm with RMP.
+- **Size the pilot to the dam's existing service** so the first phase avoids a full interconnection study.
+
+*Sources:* [KPCW — RMP transmission feeds via Parleys and Provo canyons](https://www.kpcw.org/park-city/2023-05-08/rocky-mountain-power-wildfire-mitigation-project-nears-completion); [Utah PSC docket 16-035-09](https://pscdocs.utah.gov/electric/16docs/1603509/271955RMPPetRev2-19-2016.pdf); [Sunrise Engineering — Little Dell–Parleys bypass pipeline](https://sunrise-eng.com/?p=784); [SLC — Elektron Solar](https://www.slc.gov/sustainability/climate-positive/elektron-solar/); [Utah PSC — Schedule 137 update, March 2026](https://pscdocs.utah.gov/electric/26docs/26035T03/343975TrfAprvlLtrfromPSC2-23-2026.pdf).
 
 ---
 

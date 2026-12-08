@@ -674,6 +674,78 @@
           padding: 1.4rem;
         }
       }
+      /* ----- Section sidebar ("On this page") ------------------------ */
+      .layout {
+        max-width: 1320px;
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1000px);
+        gap: 2rem;
+        align-items: start;
+      }
+      .main-col { min-width: 0; }
+      .toc {
+        position: sticky;
+        top: 76px;
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
+        padding: 0.25rem 0.25rem 1rem 0;
+        font-size: 0.86rem;
+        border-right: 1px solid var(--global-divider-color);
+      }
+      .toc__label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--global-text-color-light);
+        margin: 0 0 0.2rem;
+      }
+      .toc__tab { font-weight: 600; color: var(--global-theme-color); margin: 0 0 0.7rem; line-height: 1.3; }
+      .toc ul { list-style: none; margin: 0; padding: 0; }
+      .toc li { margin: 0; }
+      .toc a {
+        display: block;
+        padding: 0.28rem 0.6rem 0.28rem 0.7rem;
+        border-left: 2px solid transparent;
+        color: var(--global-text-color-light);
+        text-decoration: none;
+        line-height: 1.3;
+      }
+      .toc li.lvl-3 a { padding-left: 1.5rem; font-size: 0.82rem; }
+      .toc a:hover { color: var(--global-theme-color); }
+      .toc a.active {
+        color: var(--global-theme-color);
+        border-left-color: var(--global-theme-color);
+        font-weight: 600;
+        background: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+      }
+      .tab-content h2, .tab-content h3 { scroll-margin-top: 84px; }
+      @media (min-width: 1101px) {
+        .page-header { max-width: 1320px; padding-left: calc(1.5rem + 250px + 2rem); }
+      }
+      .toc-bar { display: none; }
+      @media (max-width: 1100px) {
+        .layout { display: block; max-width: 1000px; }
+        .toc { display: none; }
+        .toc-bar {
+          display: block;
+          position: sticky;
+          top: 58px;
+          z-index: 50;
+          margin: -1rem 0 1rem;
+          padding: 0.45rem 0.8rem;
+          font-size: 0.85rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 6px;
+          background-color: color-mix(in srgb, var(--global-bg-color) 92%, transparent);
+          backdrop-filter: blur(8px);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .toc-bar__tab { color: var(--global-text-color-light); }
+        .toc-bar__sec { color: var(--global-theme-color); font-weight: 600; }
+      }
     
       .doc { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
       .doc__back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.9rem; }
